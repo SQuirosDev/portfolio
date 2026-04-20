@@ -1,0 +1,45 @@
+---
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const navItems = [
+  { href: "/", label: "Inicio" },
+  { href: "/certificados", label: "Certificados" },
+  { href: "/tecnologias", label: "Tecnologias" },
+  { href: "/proyectos", label: "Proyectos" },
+];
+---
+
+<nav class="neon-panel-bottom sticky z-20 flex max-w items-center justify-between px-6 py-4">
+  <div></div>
+  <div class="flex items-center gap-6">
+    <ul class="flex gap-6 text-m">
+      {navItems.map(({ href, label }) => {
+        const isActive = currentPath === href;
+        return (
+          <li>
+            <a class:list={["neon-link", { "neon-link-active": isActive }]} href={href} aria-current={isActive ? "page" : undefined}>
+              {label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+  <div>
+    <!--
+    <button id="theme-toggle" class="neon-button rounded-lg px-3 py-1 text-sm">
+      Theme
+    </button>
+    -->
+  </div>
+</nav>
+
+<script>
+  const button = document.getElementById("theme-toggle");
+
+  button?.addEventListener("click", () => {
+    const isDark = document.documentElement.classList.toggle("dark");
+
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  });
+</script>
