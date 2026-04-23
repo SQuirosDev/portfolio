@@ -1,4 +1,5 @@
 ---
+
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 const navItems = [
@@ -7,9 +8,10 @@ const navItems = [
   { href: "/technologies", label: "Tecnologias" },
   { href: "/projects", label: "Proyectos" },
 ];
+
 ---
 
-<nav class="neon-panel-bottom sticky z-20 flex max-w items-center justify-between px-6 py-4">
+<nav class="neon-border-bottom sticky z-20 flex max-w items-center justify-between px-6 py-4">
 
   <div class="flex items-center gap-6">
     <div class="w-8 h-8 rounded-full bg-[#101010] flex items-center justify-center text-xs text-white shadow-[0_0_10px_rgba(255,255,255,0.6)]">

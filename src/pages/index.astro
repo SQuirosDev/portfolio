@@ -25,7 +25,7 @@ const orderedNetworks = networks
     >
       <div class="w-full md:w-1/2 flex items-center justify-center p-10">
         <img
-          class="neon-border bg-[#101010] w-70 h-70 object-contain rounded-full"
+          class="neon-border-img bg-[#101010] w-70 h-70 object-contain rounded-full"
           src={user.image}
           alt={user.name}
         />
@@ -38,14 +38,18 @@ const orderedNetworks = networks
         </p>
         <div class="flex justify-center gap-4 mt-6">
           {orderedNetworks.map((net) => (
-            <div class="neon-border rounded-full bg-[#101010]">
+            <a 
+              href={net.data.url}
+              target="_blank"
+              class="neon-border w-10 h-10 rounded-full flex items-center justify-center bg-[#101010]"
+            >
               <SocialIcon
                   id={net.data.id}
                   url={net.data.url}
                   label={net.data.label}
               />
-            </div>
-            ))}
+            </a>
+          ))}
         </div>
       </div>
     </div>
@@ -54,35 +58,65 @@ const orderedNetworks = networks
   <div class="w-full h-32 bg-linear-to-b from-black to-[#101010]"></div>
 
   <!-- SOBRE MI -->
-  <section
-    class="w-full min-h-screen bg-[#101010] flex items-center justify-center"
-  >
-    <div class="flex items-center justify-center flex-col text-center px-6">
-      <h1 class="neon-text text-4xl md:text-5xl font-bold">
-        {user.about.title}
-      </h1>
-      <p class="w-6xl my-6 text-gray-300 leading-relaxed">{user.about.text}</p>
-      <div class="neon-border rounded-3xl text-left px-6 py-2">
-        <span class="text-xs text-gray-400">Correo</span>
-        <p class="text-sm">{user.email}</p>
-      </div>
-      <div class="flex justify-center gap-4 mt-6 flex-wrap">
-        {
-          orderedNetworks.map((net) => (
-            <!-- Todo este div debe poder llevar a la URL de "net.data.url" --> 
-            <div class="neon-border rounded-2xl flex items-center flex-row px-2.5"> 
-                <SocialIcon 
-                    id={net.data.id} 
-                    url={net.data.url} 
-                    label={net.data.label} 
-                /> 
-                <p class="p-2.5">{net.data.label}</p> 
-            </div>
-          ))
-        }
-      </div>
+<section class="w-full min-h-screen bg-[#101010] flex items-center justify-center">
+  <div class="flex items-center justify-center flex-col text-center px-6 w-full max-w-5xl">
+    
+    <!-- TITULO -->
+    <h1 class="neon-text text-4xl md:text-5xl font-bold">
+      {user.about.title}
+    </h1>
+
+    <!-- TEXTO -->
+    <p class="max-w-2xl md:max-w-6xl my-6 text-gray-300 leading-relaxed text-sm md:text-base">
+      {user.about.text}
+    </p>
+
+    <!-- EMAIL -->
+    <div class="neon-border rounded-3xl text-left px-6 py-2">
+      <span class="text-xs text-gray-400">Correo</span>
+      <p class="text-sm break-all">{user.email}</p>
     </div>
-  </section>
+
+    <!-- REDES -->
+    <div class="flex justify-center gap-4 mt-6 flex-wrap max-w-xl">
+      {orderedNetworks.map((net) => (
+        <a 
+          href={net.data.url} 
+          target="_blank"
+          rel="noopener noreferrer"
+          class="neon-border w-50 rounded-2xl flex items-center justify-center px-5 py-3 gap-2.5 md:w-auto">
+          <SocialIcon 
+              id={net.data.id} 
+              url={net.data.url} 
+              label={net.data.label} 
+          />
+          <p class="text-sm md:text-base whitespace-nowrap">
+            {net.data.label}
+          </p>
+        </a>
+      ))}
+    </div>
+
+    <!-- BOTONES -->
+    <div class="flex flex-col sm:flex-row justify-center gap-4 mt-6">
+      <a 
+        href={orderedNetworks[0].data.url} 
+        target="_blank" 
+        class="neon-link sm:w-auto text-center"
+      >
+        Mas Informacion
+      </a>
+
+      <a 
+        href="/certificates" 
+        class="neon-link w-full sm:w-auto text-center"
+      >
+        Certificados
+      </a>
+    </div>
+
+  </div>
+</section>
 
   <!-- TECNOLOGIAS -->
   <section class="w-full min-h-screen bg-[#101010]">TECNOLOGIAS</section>

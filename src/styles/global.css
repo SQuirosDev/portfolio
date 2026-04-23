@@ -18,39 +18,42 @@
   --neon-text: #ffff;
 }
 
-html {
-  background:
-    radial-gradient(circle at top, rgba(125, 211, 252, 0.12), transparent 38%),
-    linear-gradient(180deg, #ffffff 0%, #f5fbff 100%);
-}
-
-html.dark {
-  background:
-    radial-gradient(circle at top, rgba(125, 211, 252, 0.16), transparent 38%),
-    linear-gradient(180deg, #050b12 0%, #101010 100%);
-}
-
 body {
   min-height: 100vh;
 }
 
-.neon-panel {
+.neon-border {
   border: 1px solid var(--neon-border);
-  background: color-mix(in srgb, var(--neon-surface) 100%, transparent);
   box-shadow: var(--glow-neon);
   backdrop-filter: blur(14px);
+  transition: all 0.2s ease;
 }
 
-.neon-panel-top {
+.neon-border:hover {
+  transform: scale(1.05);
+}
+
+.neon-border:active {
+  transform: scale(0.95);
+}
+
+.neon-border-top {
   border-top: 1px solid var(--neon-border);
   box-shadow: var(--glow-neon);
   backdrop-filter: blur(14px);
 }
 
-.neon-panel-bottom {
+.neon-border-bottom {
   border-bottom: 1px solid var(--neon-border);
   box-shadow: var(--glow-neon);
   backdrop-filter: blur(14px);
+}
+
+.neon-border-img {
+  border: 1px solid var(--neon-border);
+  box-shadow: var(--glow-neon);
+  backdrop-filter: blur(14px);
+  transition: all 0.2s ease;
 }
 
 .neon-text {
@@ -58,12 +61,6 @@ body {
   text-shadow:
     0 0 6px rgba(125, 211, 252, 0.7),
     0 0 18px rgba(30, 127, 168, 0.35);
-}
-
-.neon-border {
-  border: 1px solid var(--neon-border);
-  box-shadow: var(--glow-neon);
-  backdrop-filter: blur(14px);
 }
 
 .neon-link {
@@ -113,6 +110,9 @@ body {
   transform: scaleX(1);
   opacity: 1;
 }
+
+
+
 
 .neon-button {
   border: 1px solid var(--neon-border);
