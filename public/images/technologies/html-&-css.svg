@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generator: visioncortex VTracer 0.6.4 -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="350" height="266">
+<path d="M0,0 L350,0 L350,11 L330,236 L329,239 L305,246 L237,265 L230,265 L176,250 L166,252 L119,265 L112,265 L36,244 L20,239 L19,236 L0,22 Z " fill="#E44F26" transform="translate(0,0)"/>
+<path d="M0,0 L117,0 L119,15 L121,42 L121,49 L43,49 L45,78 L116,78 L114,80 L88,91 L48,108 L50,137 L129,137 L131,152 L133,179 L124,182 L117,184 L110,183 L84,176 L82,171 L81,152 L52,152 L55,182 L55,198 L65,200 L101,210 L112,213 L122,212 L132,209 L136,209 L139,238 L163,245 L173,248 L173,250 L119,265 L112,265 L36,244 L20,239 L19,236 L0,22 Z " fill="#2264AF" transform="translate(0,0)"/>
+<path d="M0,0 L145,0 L145,10 L143,29 L31,29 L34,54 L34,59 L140,59 L139,78 L136,111 L133,149 L109,156 L75,165 L68,165 L37,156 L14,150 L12,149 L10,123 L9,116 L9,103 L38,103 L40,118 L40,126 L57,130 L70,134 L78,133 L104,126 L106,111 L108,88 L7,88 L5,71 L2,35 L0,15 Z " fill="#FEFEFE" transform="translate(161,49)"/>
+<path d="M0,0 L95,0 L94,17 L78,197 L77,204 L70,207 L1,226 L-1,226 L-2,195 L18,190 L38,184 L56,179 L60,179 L60,167 L64,117 L67,89 L-39,89 L-42,64 L-42,59 L70,59 L71,40 L72,30 L-73,30 L-74,34 L-74,29 L-1,29 L-1,1 Z " fill="#F0662C" transform="translate(234,19)"/>
+<path d="M0,0 L145,0 L145,10 L143,29 L31,29 L34,54 L34,59 L73,59 L73,88 L7,88 L5,71 L2,35 L0,15 Z " fill="#ECECED" transform="translate(161,49)"/>
+<path d="M0,0 L79,0 L81,21 L83,50 L86,77 L86,88 L7,88 L6,85 L4,59 L19,52 L54,37 L71,30 L2,29 L0,12 Z " fill="#E2E2E2" transform="translate(43,49)"/>
+<path d="M0,0 L29,0 L31,19 L32,23 L58,30 L65,31 L81,27 L83,45 L83,57 L70,61 L60,62 L24,52 L3,46 L1,20 L0,11 Z " fill="#E1E2E2" transform="translate(52,152)"/>
+<path d="M0,0 L29,0 L31,15 L31,23 L48,27 L64,32 L64,62 L56,61 L28,53 L5,47 L3,46 L1,20 L0,13 Z " fill="#ECEBEB" transform="translate(170,152)"/>
+<path d="M0,0 L72,0 L72,10 L70,29 L0,29 Z " fill="#FEFEFE" transform="translate(234,49)"/>
+<path d="M0,0 L101,0 L101,12 L99,34 L97,39 L67,47 L63,46 L65,46 L65,1 L0,1 Z " fill="#F06830" transform="translate(168,137)"/>
+<path d="M0,0 L5,0 L6,1 L8,25 L0,29 L-4,30 L-68,30 L-65,27 L-21,8 L-4,1 Z " fill="#E9E9EA" transform="translate(118,78)"/>
+<path d="M0,0 L40,0 L40,29 L2,29 L0,14 Z " fill="#E54F27" transform="translate(193,79)"/>
+<path d="M0,0 L79,0 L81,15 L83,42 L74,45 L67,47 L63,46 L65,46 L65,1 L0,1 Z " fill="#3A97D1" transform="translate(50,137)"/>
+<path d="M0,0 L4,0 L6,22 L6,30 L-15,36 L-17,36 L-17,5 Z " fill="#3799D3" transform="translate(132,209)"/>
+<path d="M0,0 L1,0 L3,18 L3,30 L-10,34 L-17,35 L-17,5 Z " fill="#F4F3F3" transform="translate(132,179)"/>
+<path d="M0,0 L12,0 L14,18 L14,29 L0,29 Z " fill="#F4F0F0" transform="translate(115,108)"/>
+<path d="M0,0 L5,0 L6,1 L8,25 L0,29 L-3,29 L-3,1 Z " fill="#FEFEFE" transform="translate(118,78)"/>
+<path d="M0,0 L7,0 L9,21 L9,30 L1,30 L0,29 Z " fill="#F3EEEC" transform="translate(115,49)"/>
+<path d="M0,0 L4,1 L6,23 L6,30 L0,30 Z " fill="#3594CF" transform="translate(115,19)"/>
+<path d="M0,0 L1,0 L1,6 L-3,7 L-6,7 L-9,8 L-10,4 Z " fill="#CCD3DB" transform="translate(114,79)"/>
+<path d="M0,0 L2,0 L2,5 L-9,5 L-6,3 Z " fill="#429FD5" transform="translate(124,103)"/>
+</svg>
