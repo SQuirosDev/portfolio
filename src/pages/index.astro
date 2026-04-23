@@ -1,11 +1,171 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+
+const [profileEntry] = await getCollection('perfil');
+const socialEntries = (await getCollection('redes')).sort((a, b) => {
+  const order = ['linkedin', 'github', 'credly', 'youtube'];
+  return order.indexOf(a.id) - order.indexOf(b.id);
+});
+const featuredTechnologies = (await getCollection('tecnologias')).filter((entry) => entry.data.featured);
+const featuredProjects = (await getCollection('proyectos')).filter((entry) => entry.data.featured);
+
+const profile = profileEntry.data;
+const socials = socialEntries.map((entry) => ({ id: entry.id, ...entry.data }));
 ---
 
 <Layout>
-  <div class="bg-[#101010] text-white flex items-center justify-center h-screen">
-    <h1 class="text-4xl font-bold text-cyan-300">
-      Hola, soy Sebastian 🚀
-    </h1>
-  </div>
+  <section class="hero-shell py-10 md:py-16">
+    <div class="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.25fr_0.95fr]">
+      <article class="neon-panel hero-card rounded-4xl p-8 md:p-10">
+        <p class="mb-4 text-sm uppercase tracking-[0.35em] text-cyan-300">{profile.introLabel}</p>
+        <h1 class="mb-4 text-4xl font-bold text-slate-950 dark:text-white md:text-6xl">
+          Hola, soy <span class="neon-text">{profile.name}</span>
+        </h1>
+        <p class="max-w-3xl text-lg leading-8 text-slate-700 dark:text-slate-300">
+          {profile.intro}
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="neon-button rounded-full px-5 py-3 text-sm font-semibold text-slate-900 dark:text-white" href="/proyectos">
+            Ver proyectos
+          </a>
+          <a class="rounded-full border border-cyan-300/40 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-cyan-300 hover:text-slate-950 dark:text-slate-200 dark:hover:text-white" href="/tecnologias">
+            Ver tecnologias
+          </a>
+        </div>
+      </article>
+
+      <aside class="neon-panel rounded-4xl p-8">
+        <div class="badge-grid">
+          <div class="hero-badge">
+            <span class="hero-badge-label">Rol</span>
+            <p>{profile.role}</p>
+          </div>
+          <div class="hero-badge">
+            <span class="hero-badge-label">Ubicacion</span>
+            <p>{profile.location}</p>
+          </div>
+          <div class="hero-badge">
+            <span class="hero-badge-label">Correo</span>
+            <a class="neon-link inline-flex" href={`mailto:${profile.email}`}>{profile.email}</a>
+          </div>
+          <div class="hero-badge">
+            <span class="hero-badge-label">Telefono</span>
+            <a class="neon-link inline-flex" href={`tel:${profile.phone.replace(/\s+/g, '')}`}>{profile.phone}</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="mx-auto mt-8 grid max-w-6xl gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+    <article class="neon-panel rounded-4xl p-8">
+      <p class="section-kicker">Sobre mi</p>
+      <h2 class="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">{profile.aboutTitle}</h2>
+      <p class="mt-4 text-base leading-8 text-slate-700 dark:text-slate-300">
+        {profile.aboutText}
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="neon-button rounded-full px-5 py-3 text-sm font-semibold text-slate-900 dark:text-white" href={profile.linkedinUrl} target="_blank" rel="noreferrer">
+          Mas informacion
+        </a>
+      </div>
+    </article>
+
+    <article class="neon-panel rounded-4xl p-8">
+      <div>
+        <p class="section-kicker">Redes y contacto</p>
+        <h2 class="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">Conecta conmigo</h2>
+      </div>
+
+      <div class="mt-6">
+        <SocialLinks items={socials} />
+      </div>
+    </article>
+  </section>
+
+  <section class="mx-auto mt-8 max-w-6xl">
+    <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="section-kicker">Tecnologias principales</p>
+        <h2 class="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">Monedas tecnicas en carrusel</h2>
+        <p class="mt-2 max-w-2xl text-slate-700 dark:text-slate-300">
+          Estas son algunas de las tecnologias con las que construyo interfaces, logica de negocio y soluciones de datos.
+        </p>
+      </div>
+      <a class="neon-button w-fit rounded-full px-5 py-3 text-sm font-semibold text-slate-900 dark:text-white" href="/tecnologias">
+        Mas tecnologias
+      </a>
+    </div>
+
+    <div class="carousel-track">
+      {featuredTechnologies.map(({ id, data }) => (
+        <article class="neon-panel coin-card min-w-[250px] snap-start rounded-[2rem] p-6" style={`--coin-from:${data.accentFrom}; --coin-to:${data.accentTo};`} key={id}>
+          <div class="tech-coin">
+            <span>{data.shortName}</span>
+          </div>
+          <div class="mt-5">
+            <p class="text-xs uppercase tracking-[0.25em] text-cyan-300">{data.category}</p>
+            <h3 class="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">{data.name}</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-700 dark:text-slate-300">{data.description}</p>
+            <p class="mt-4 text-xs uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">{data.level}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto mt-10 mb-8 max-w-6xl">
+    <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="section-kicker">Proyectos destacados</p>
+        <h2 class="mt-3 text-3xl font-semibold text-slate-950 dark:text-white">Mejores proyectos en carrusel</h2>
+        <p class="mt-2 max-w-2xl text-slate-700 dark:text-slate-300">
+          Una seleccion breve de trabajos donde combine arquitectura, UI y resolucion de problemas reales.
+        </p>
+      </div>
+      <a class="neon-button w-fit rounded-full px-5 py-3 text-sm font-semibold text-slate-900 dark:text-white" href="/proyectos">
+        Mas proyectos
+      </a>
+    </div>
+
+    <div class="carousel-track">
+      {featuredProjects.map(({ id, data }) => (
+        <article class="neon-panel project-card min-w-[300px] snap-start rounded-[2rem] p-6" key={id}>
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.25em] text-cyan-300">{data.year}</p>
+              <h3 class="mt-3 text-2xl font-semibold text-slate-950 dark:text-white">{data.title}</h3>
+            </div>
+            <span class="status-pill">{data.status}</span>
+          </div>
+
+          <p class="mt-4 text-sm leading-7 text-slate-700 dark:text-slate-300">{data.description}</p>
+          <p class="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-400">{data.summary}</p>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            {data.tech.map((tech) => (
+              <span class="tech-pill">{tech}</span>
+            ))}
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            {data.href && (
+              <a class="neon-button rounded-full px-4 py-2 text-sm font-semibold text-slate-900 dark:text-white" href={data.href} target="_blank" rel="noreferrer">
+                Ver demo
+              </a>
+            )}
+            {data.repo && (
+              <a class="rounded-full border border-cyan-300/40 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-cyan-300 hover:text-slate-950 dark:text-slate-200 dark:hover:text-white" href={data.repo} target="_blank" rel="noreferrer">
+                Repositorio
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
 </Layout>
