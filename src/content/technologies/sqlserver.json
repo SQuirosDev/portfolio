@@ -1,0 +1,10 @@
+{
+  "id": "sqlserver",
+  "name": "SQL Server",
+  "category": "Tools",
+  "icon": "/images/technologies/sql_server.svg",
+  "hello": "",
+  "featured": true,
+  "know": true,
+  "order": 5
+}

@@ -1,0 +1,10 @@
+{
+  "id": "maui",
+  "name": ".Net MAUI",
+  "category": "Frameworks",
+  "icon": "/images/technologies/net_maui.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 7
+}

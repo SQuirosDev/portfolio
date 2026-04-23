@@ -1,0 +1,10 @@
+{
+  "id": "cisco",
+  "name": "Cisco",
+  "category": "Other Technologies",
+  "icon": "/images/technologies/cisco.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 1
+}

@@ -1,0 +1,10 @@
+{
+  "id": "jquery",
+  "name": "jQuery",
+  "category": "Frameworks",
+  "icon": "/images/technologies/jquery.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 4
+}

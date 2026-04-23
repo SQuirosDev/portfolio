@@ -1,0 +1,10 @@
+{
+  "id": "net",
+  "name": ".Net",
+  "category": "Frameworks",
+  "icon": "/images/technologies/net.svg",
+  "hello": "",
+  "featured": true,
+  "know": true,
+  "order": 2
+}

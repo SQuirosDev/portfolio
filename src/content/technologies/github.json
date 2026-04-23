@@ -1,0 +1,10 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "category": "DevOps",
+  "icon": "/images/technologies/github.svg",
+  "hello": "",
+  "featured": true,
+  "know": true,
+  "order": 1
+}

@@ -1,0 +1,10 @@
+{
+  "id": "bootstrap",
+  "name": "Bootstrap",
+  "category": "Frameworks",
+  "icon": "/images/technologies/bootstrap.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 6
+}

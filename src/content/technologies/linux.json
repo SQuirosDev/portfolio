@@ -1,0 +1,10 @@
+{
+  "id": "linux",
+  "name": "Linux",
+  "category": "Other Technologies",
+  "icon": "/images/technologies/linux.svg",
+  "hello": "",
+  "featured": true,
+  "know": true,
+  "order": 4
+}

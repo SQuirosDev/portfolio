@@ -1,0 +1,10 @@
+{
+  "id": "axios",
+  "name": "Axios",
+  "category": "Frameworks",
+  "icon": "/images/technologies/axios.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 3
+}

@@ -1,0 +1,10 @@
+{
+  "id": "css",
+  "name": "CSS",
+  "category": "Programming Languages",
+  "icon": "/images/technologies/css.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 4
+}

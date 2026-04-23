@@ -1,0 +1,10 @@
+{
+  "id": "mysql",
+  "name": "MySQL",
+  "category": "Tools",
+  "icon": "/images/technologies/my_sql.svg",
+  "hello": "",
+  "featured": true,
+  "know": true,
+  "order": 7
+}

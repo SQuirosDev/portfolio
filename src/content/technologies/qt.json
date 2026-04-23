@@ -1,0 +1,10 @@
+{
+  "id": "qt",
+  "name": "Qt",
+  "category": "Frameworks",
+  "icon": "",
+  "hello": "",
+  "featured": false,
+  "know": false,
+  "order": 8
+}

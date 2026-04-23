@@ -1,0 +1,10 @@
+{
+  "id": "mvc",
+  "name": ".Net MVC",
+  "category": "Frameworks",
+  "icon": "/images/technologies/net_mvc.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 5
+}

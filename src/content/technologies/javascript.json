@@ -1,0 +1,10 @@
+{
+  "id": "javascript",
+  "name": "JavaScript",
+  "category": "Programming Languages",
+  "icon": "/images/technologies/js.svg",
+  "hello": "console.log('Hola JavaScript');",
+  "featured": true,
+  "know": true,
+  "order": 5
+}

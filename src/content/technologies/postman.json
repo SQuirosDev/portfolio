@@ -1,0 +1,10 @@
+{
+  "id": "postman",
+  "name": "Postman",
+  "category": "Tools",
+  "icon": "/images/technologies/postman.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 8
+}

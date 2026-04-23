@@ -31,7 +31,21 @@ const networks = defineCollection({
   })
 });
 
+const technologies = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/technologies" }),
+  schema: z.object({
+    id: z.number(),
+    name: z.string(),
+    category: z.string(),
+    icon: z.string(),
+    hello: z.string(),
+    featured: z.boolean(),
+    know: z.boolean()
+  })
+});
+
 export const collections = {
   profile,
-  networks
+  networks,
+  technologies
 };

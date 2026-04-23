@@ -1,0 +1,10 @@
+{
+  "id": "vscode",
+  "name": "VS Code",
+  "category": "Tools",
+  "icon": "/images/technologies/vs_code.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 1
+}

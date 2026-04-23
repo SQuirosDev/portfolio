@@ -1,0 +1,10 @@
+{
+  "id": "tailwind",
+  "name": "Tailwind",
+  "category": "Frameworks",
+  "icon": "",
+  "hello": "",
+  "featured": true,
+  "know": true,
+  "order": 10
+}

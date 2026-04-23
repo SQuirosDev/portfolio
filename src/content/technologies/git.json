@@ -1,0 +1,10 @@
+{
+  "id": "git",
+  "name": "Git",
+  "category": "Tools",
+  "icon": "/images/technologies/git.svg",
+  "hello": "",
+  "featured": true,
+  "know": true,
+  "order": 6
+}

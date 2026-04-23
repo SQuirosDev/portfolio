@@ -1,0 +1,10 @@
+{
+  "id": "cplusplus",
+  "name": "C++",
+  "category": "Programming Languages",
+  "icon": "/images/technologies/c++.svg",
+  "hello": "std::cout << \"Hola C++\";",
+  "featured": true,
+  "know": true,
+  "order": 8
+}

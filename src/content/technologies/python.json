@@ -1,0 +1,10 @@
+{
+  "id": "python",
+  "name": "Python",
+  "category": "Programming Languages",
+  "icon": "/images/technologies/python.svg",
+  "hello": "print('Hola Python')",
+  "featured": true,
+  "know": true,
+  "order": 2
+}

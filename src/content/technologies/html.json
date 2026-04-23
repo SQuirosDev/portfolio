@@ -1,0 +1,10 @@
+{
+  "id": "html",
+  "name": "HTML",
+  "category": "Programming Languages",
+  "icon": "/images/technologies/html.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 3
+}

@@ -1,0 +1,10 @@
+{
+  "id": "pycharm",
+  "name": "PyCharm",
+  "category": "Tools",
+  "icon": "/images/technologies/py_charm.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 4
+}

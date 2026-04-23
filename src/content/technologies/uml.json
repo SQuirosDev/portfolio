@@ -1,0 +1,10 @@
+{
+  "id": "uml",
+  "name": "UML",
+  "category": "Other Technologies",
+  "icon": "/images/technologies/uml.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 2
+}

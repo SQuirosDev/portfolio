@@ -1,0 +1,10 @@
+{
+  "id": "sqlite",
+  "name": "SQLite",
+  "category": "Tools",
+  "icon": "",
+  "hello": "",
+  "featured": true,
+  "know": true,
+  "order": 10
+}

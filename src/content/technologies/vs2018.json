@@ -1,0 +1,10 @@
+{
+  "id": "vs2018",
+  "name": "VS 2018",
+  "category": "Tools",
+  "icon": "",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 2
+}

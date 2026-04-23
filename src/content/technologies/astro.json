@@ -1,0 +1,10 @@
+{
+  "id": "astro",
+  "name": "Astro",
+  "category": "Frameworks",
+  "icon": "",
+  "hello": "",
+  "featured": true,
+  "know": true,
+  "order": 9
+}

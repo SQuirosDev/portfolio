@@ -1,0 +1,10 @@
+{
+  "id": "typescript",
+  "name": "TypeScript",
+  "category": "Programming Languages",
+  "icon": "",
+  "hello": "",
+  "featured": true,
+  "know": true,
+  "order": 9
+}

@@ -1,0 +1,10 @@
+{
+  "id": "xaml",
+  "name": "XAML",
+  "category": "Programming Languages",
+  "icon": "/images/technologies/xaml.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 7
+}

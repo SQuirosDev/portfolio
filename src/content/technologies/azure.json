@@ -1,0 +1,10 @@
+{
+  "id": "azure",
+  "name": "Azure",
+  "category": "DevOps",
+  "icon": "/images/technologies/azure.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 2
+}

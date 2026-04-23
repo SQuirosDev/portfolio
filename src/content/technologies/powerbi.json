@@ -1,0 +1,10 @@
+{
+  "id": "powerbi",
+  "name": "Power BI",
+  "category": "Other Technologies",
+  "icon": "/images/technologies/power_bi.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 3
+}
