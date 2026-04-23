@@ -1,0 +1,11 @@
+{
+  "name": "Sebastian Quiros",
+  "role": "Full-Stack Developer | Backend & Database | AI Engineer | Final-Year Systems Engineering Student",
+  "image": "/images/user/sebastian_quiros_sin_fondo.png",
+  "about": {
+    "title": "Sobre mi",
+    "text": "Soy Sebastián Quirós, estudiante avanzado de Ingeniería en Sistemas de Información, con más del 80% de la carrera completa. Mis conocimientos abarcan tecnologías como C# y sus frameworks, Python, JS, C++, SQL y otras, los cuales he reforzado a través de certificaciones que respaldan mi aprendizaje y compromiso con la mejora continua. He aplicado estas habilidades en proyectos personales y académicos donde integro análisis, desarrollo y resolución de problemas para crear soluciones funcionales. Mi objetivo es seguir creciendo profesionalmente en áreas como programación, BD, análisis de sistemas o datos, computación en la nube, IA y seguridad TI."
+  },
+  "location": "Costa Rica",
+  "email": "se13.quiros@gmail.com"
+}

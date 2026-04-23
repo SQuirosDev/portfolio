@@ -1,0 +1,8 @@
+{
+    "id": "github",
+    "label": "GitHub",
+    "url": "https://github.com/SQuirosDev",
+    "handle": "@tu-usuario",
+    "featured": true,
+    "order": 2
+}

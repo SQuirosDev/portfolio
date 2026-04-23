@@ -1,0 +1,26 @@
+---
+
+import { icons } from '@/components/icons';
+import type { IconName } from "@/components/icons";
+
+interface Props {
+  id: IconName;
+  url: string;
+  label: string;
+}
+
+const { id, url, label } = Astro.props as Props;
+
+const Icon = icons[id];
+
+---
+
+<a 
+  href={url} 
+  target="_blank"
+  class="w-10 h-10 flex items-center justify-center rounded-full"
+>
+  <div class="w-5 h-5 text-white/70 group-hover:text-white transition">
+    {Icon && <Icon />}
+  </div>
+</a>

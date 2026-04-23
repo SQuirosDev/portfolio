@@ -1,81 +1,37 @@
-import { defineCollection, z } from 'astro:content';
-import { file } from 'astro/loaders';
+import { defineCollection } from "astro:content";
+import { z } from 'astro/zod'
+import { glob } from "astro/loaders";
 
-const certificados = defineCollection({
-  loader: file('src/data/certificados.json'),
-  schema: z.object({
-    id: z.string(),
-    title: z.string(),
-    issuer: z.string().optional(),
-    year: z.union([z.string(), z.number()]).optional(),
-    url: z.string().url().optional(),
-    featured: z.boolean().optional(),
-  }),
-});
+const iconNames = ["linkedin", "github", "credly", "youtube"] as const;
 
-const perfil = defineCollection({
-  loader: file('src/data/perfil.json'),
+const profile = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/profile" }),
   schema: z.object({
-    id: z.string(),
     name: z.string(),
     role: z.string(),
-    introLabel: z.string(),
-    intro: z.string(),
-    aboutTitle: z.string(),
-    aboutText: z.string(),
+    image: z.string(),
+    about: z.object({
+      title: z.string(),
+      text: z.string()
+    }),
     location: z.string(),
-    email: z.string(),
-    phone: z.string(),
-    linkedinUrl: z.string().url(),
-  }),
+    email: z.string()
+  })
 });
 
-const redes = defineCollection({
-  loader: file('src/data/redes.json'),
+const networks = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/networks" }),
   schema: z.object({
-    id: z.string(),
+    id: z.enum(iconNames),
     label: z.string(),
-    url: z.string().url(),
+    url: z.string(),
     handle: z.string(),
-    featured: z.boolean().optional(),
-  }),
-});
-
-const tecnologias = defineCollection({
-  loader: file('src/data/tecnologias.json'),
-  schema: z.object({
-    id: z.string(),
-    name: z.string(),
-    shortName: z.string(),
-    category: z.string(),
-    description: z.string(),
-    level: z.string(),
     featured: z.boolean(),
-    accentFrom: z.string(),
-    accentTo: z.string(),
-  }),
-});
-
-const proyectos = defineCollection({
-  loader: file('src/data/proyectos.json'),
-  schema: z.object({
-    id: z.string(),
-    title: z.string(),
-    description: z.string(),
-    summary: z.string(),
-    year: z.union([z.string(), z.number()]),
-    status: z.string(),
-    href: z.string().url().optional(),
-    repo: z.string().url().optional(),
-    tech: z.array(z.string()),
-    featured: z.boolean(),
-  }),
+    order: z.number()
+  })
 });
 
 export const collections = {
-  certificados,
-  perfil,
-  redes,
-  tecnologias,
-  proyectos,
+  profile,
+  networks
 };
