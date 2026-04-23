@@ -3,35 +3,42 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 const navItems = [
   { href: "/", label: "Inicio" },
-  { href: "/certificados", label: "Certificados" },
-  { href: "/tecnologias", label: "Tecnologias" },
-  { href: "/proyectos", label: "Proyectos" },
+  { href: "/certificates", label: "Certificados" },
+  { href: "/technologies", label: "Tecnologias" },
+  { href: "/projects", label: "Proyectos" },
 ];
 ---
 
 <nav class="neon-panel-bottom sticky z-20 flex max-w items-center justify-between px-6 py-4">
-  <div></div>
+
   <div class="flex items-center gap-6">
-    <ul class="flex gap-6 text-m">
-      {navItems.map(({ href, label }) => {
-        const isActive = currentPath === href;
-        return (
-          <li>
-            <a class:list={["neon-link", { "neon-link-active": isActive }]} href={href} aria-current={isActive ? "page" : undefined}>
-              {label}
-            </a>
-          </li>
-        );
-      })}
-    </ul>
+    <div class="w-8 h-8 rounded-full bg-[#101010] flex items-center justify-center text-xs text-white shadow-[0_0_10px_rgba(255,255,255,0.6)]">
+      <p>SQ</p>
+    </div>
+    <div class="flex items-center gap-6 text-m">
+      <ul class="flex gap-6 text-m">
+        {navItems.map(({ href, label }) => {
+          const isActive = currentPath === href;
+          return (
+            <li>
+              <a class:list={["neon-link", { "neon-link-active": isActive }]} href={href} aria-current={isActive ? "page" : undefined}>
+                {label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   </div>
-  <div>
+
+  <divv class="flex items-center gap-4">
     <!--
     <button id="theme-toggle" class="neon-button rounded-lg px-3 py-1 text-sm">
       Theme
     </button>
     -->
-  </div>
+  </divv>
+
 </nav>
 
 <script>
