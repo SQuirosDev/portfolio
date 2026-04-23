@@ -1,0 +1,30 @@
+[
+  {
+    "id": "linkedin",
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/in/sebastian-quiros/",
+    "handle": "@tu-perfil",
+    "featured": true
+  },
+  {
+    "id": "github",
+    "label": "GitHub",
+    "url": "https://github.com/SQuirosDev",
+    "handle": "@tu-usuario",
+    "featured": true
+  },
+  {
+    "id": "credly",
+    "label": "Credly",
+    "url": "https://www.credly.com/users/sebastian-quiros-esquivel",
+    "handle": "Credly Profile",
+    "featured": true
+  },
+  {
+    "id": "youtube",
+    "label": "YouTube",
+    "url": "https://youtube.com/@squirosdev",
+    "handle": "@tu-canal",
+    "featured": true
+  }
+]

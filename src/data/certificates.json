@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "title": "Python Total",
+    "issuer": "Udemy",
+    "year": "2024",
+    "image": "/images/certificates/python.png",
+    "url": "https://www.udemy.com/certificate/UC-7abdc5cc-f9f6-410e-9461-4693818257cf/"
+  },
+  {
+    "id": 2,
+    "title": "HTML 5",
+    "issuer": "Udemy",
+    "year": "2024",
+    "image": "/images/certificates/html.png",
+    "url": "https://www.udemy.com/certificate/UC-173c23db-be52-499b-a11c-551c5c59a9cb/"
+  },
+  {
+    "id": 3,
+    "title": "JavaScript Total",
+    "issuer": "Udemy",
+    "year": "2024",
+    "image": "/images/certificates/js.png",
+    "url": "https://www.udemy.com/certificate/UC-aafcc913-4735-456b-95df-f0ac9ff4a5ba/"
+  },
+  {
+    "id": 4,
+    "title": "Git Y La Terminal De Comandos",
+    "issuer": "Udemy",
+    "year": "2024",
+    "image": "/images/certificates/git.png",
+    "url": "https://www.udemy.com/certificate/UC-47f084e4-7454-4447-bb5f-26cd6433d65a/"
+  },
+  {
+    "id": 5,
+    "title": "SQL Total",
+    "issuer": "Udemy",
+    "year": "2025",
+    "image": "/images/certificates/sql.png",
+    "url": "https://www.udemy.com/certificate/UC-fa9f34cb-4651-4a02-ae47-4a67ff785d62/"
+  },
+  {
+    "id": 6,
+    "title": "CCNA: Introduccion A Las Redes",
+    "issuer": "Cisco Academy - Credly",
+    "year": "2025",
+    "image": "/images/certificates/ccna_1.png",
+    "url": "https://www.credly.com/badges/4c3ae1cf-ece4-4f62-b547-98e896aeed8d"
+  },
+  {
+    "id": 7,
+    "title": "ASP.NET MVC - Entity Framework",
+    "issuer": "Udemy",
+    "year": "2025",
+    "image": "/images/certificates/mvc.png",
+    "url": ""
+  },
+  {
+    "id": 8,
+    "title": "CCNA: Fundamentos de Conmutación, Enrutamiento y Redes Inalámbricas",
+    "issuer": "Cisco Academy - Credly",
+    "year": "2025",
+    "image": "/images/certificates/ccna_2.png",
+    "url": "https://www.udemy.com/certificate/UC-cb0f790f-89a4-4137-b9fa-afc241ff37c2/"
+  },
+  {
+    "id": 9,
+    "title": "Power BI Total",
+    "issuer": "Udemy",
+    "year": "2025",
+    "image": "/images/certificates/power_bi.png",
+    "url": "https://www.udemy.com/certificate/UC-e2c13d7d-6440-4e17-aa45-7064740053ca/"
+  },
+  {
+    "id": 10,
+    "title": "Linux Essentials",
+    "issuer": "Cisco Academy - Credly",
+    "year": "2025",
+    "image": "/images/certificates/linux.png",
+    "url": "https://www.credly.com/badges/c4a1e935-3a74-4b6c-8be7-35cd0de8303d"
+  },
+  {
+    "id": 11,
+    "title": "Python Para Data Scinece y Machine Learning",
+    "issuer": "Udemy",
+    "year": "2026",
+    "image": "/images/certificates/python_ds_ml.png",
+    "url": "https://www.udemy.com/certificate/UC-608ae2b7-5c18-4262-8730-d1375481e905/"
+  },
+  {
+    "id": 12,
+    "title": "DevOps CI/CD",
+    "issuer": "Udemy",
+    "year": "2026",
+    "image": "",
+    "url": "https://www.udemy.com/certificate/UC-c231e7a3-59fe-45f6-b87d-1c26c2772b16/"
+  },
+  {
+    "id": 13,
+    "title": "C++ Con Estructuras De Datos y POO",
+    "issuer": "Udemy",
+    "year": "2026",
+    "image": "",
+    "url": "https://www.udemy.com/certificate/UC-67e6501f-e127-44a8-9b03-a090de45047b/"
+  },
+  {
+    "id": 14,
+    "title": "n8n Total",
+    "issuer": "Udemy",
+    "year": "2026",
+    "image": "",
+    "url": "https://www.udemy.com/certificate/UC-388a18e6-e9ef-4273-bf46-92402f57ebf4/"
+  },
+  {
+    "id": 15,
+    "title": "Git & GitHub",
+    "issuer": "Udemy",
+    "year": "2026",
+    "image": "",
+    "url": "https://www.udemy.com/certificate/UC-5356429b-3cb5-4771-b0d5-cc3e1a00fa6d/"
+  },
+  {
+    "id": 16,
+    "title": "Vibe Coding",
+    "issuer": "Udemy",
+    "year": "2026",
+    "image": "",
+    "url": "https://www.udemy.com/certificate/UC-03f4c1e7-9c33-4261-943d-3f9db6c2e159/"
+  },
+  {
+    "id": 17,
+    "title": "Docker",
+    "issuer": "Udemy",
+    "year": "2026",
+    "image": "",
+    "url": "https://www.udemy.com/certificate/UC-11c6099b-f2dc-42db-bce3-8d80317016e7/"
+  },
+  {
+    "id": 18,
+    "title": "MCP",
+    "issuer": "Udemy",
+    "year": "2026",
+    "image": "",
+    "url": "https://www.udemy.com/certificate/UC-8a301b8b-edc9-46cf-8966-254d14274d80/"
+  },
+  {
+    "id": 19,
+    "title": "DevOps",
+    "issuer": "Udemy",
+    "year": "2026",
+    "image": "",
+    "url": "https://www.udemy.com/certificate/UC-b3b73072-ffc9-4595-9002-d5a5bad4bf16/"
+  },
+  {
+    "id": 20,
+    "title": "TypeScript",
+    "issuer": "Udemy",
+    "year": "2026",
+    "image": "",
+    "url": "https://www.udemy.com/certificate/UC-fee862ee-0fdf-49fb-bd27-a6f0e95c3fde/"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "name": "Sebastian Quiros",
+    "role": "Full-Stack Developer | Backend & Database | AI Engineer | Final-Year Systems Engineering Student",
+    "introLabel": "Carta de presentacion",
+    "intro": "Construyo experiencias digitales con foco en rendimiento, claridad visual y soluciones que realmente ayuden a las personas. Me gusta combinar backend solido, interfaces cuidadas y automatizacion inteligente para crear productos modernos y confiables.",
+    "aboutTitle": "Sobre mi",
+    "aboutText": "Soy un desarrollador orientado a resultados, con interes especial en aplicaciones web, arquitectura backend, bases de datos y proyectos impulsados por IA. Disfruto aprender tecnologias nuevas, convertir ideas en productos funcionales y mantener un codigo limpio y escalable.",
+    "location": "Costa Rica",
+    "email": "sebastian@example.com",
+    "phone": "+506 0000-0000"
+  }
+]
