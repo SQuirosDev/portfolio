@@ -5,12 +5,12 @@
   "year": "2024",
   "image": "/images/projects/sistema_gestion_empleados.png",
   "tech": [
-    1,
-    10,
-    30
+    "c-sharp",
+    "net",
+    "vs2018"
   ],
   "mainTech": [
-    1
+    "c-sharp"
   ],
   "repo": "https://github.com/SQuirosDev/Employee-Management-System",
   "demo": "https://youtu.be/WJAkvEjW_1s?si=I64_yCrUhGeyTQE-",

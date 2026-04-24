@@ -5,19 +5,19 @@
   "year": "2025",
   "image": "/images/projects/portafolio_v2.png",
   "tech": [
-    3,
-    4,
-    5,
-    12,
-    13,
-    15,
-    17,
-    24
+    "html",
+    "css",
+    "javascript",
+    "axios",
+    "jquery",
+    "bootstrap",
+    "vscode",
+    "github"
   ],
   "mainTech": [
-    3,
-    4,
-    5
+    "html",
+    "css",
+    "javascript"
   ],
   "repo": "https://github.com/SQuirosDev/Professional-Portfolio-v2",
   "demo": "https://youtu.be/RG-EUUjVp8c?si=NN6aWuX9PllR8GtD",

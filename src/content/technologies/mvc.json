@@ -2,7 +2,7 @@
   "id": "mvc",
   "name": ".Net MVC",
   "category": "Frameworks",
-  "icon": "/images/technologies/net_mvc.svg",
+  "icon": "/images/technologies/dotnet.svg",
   "hello": "",
   "featured": false,
   "know": true,

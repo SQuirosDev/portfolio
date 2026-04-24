@@ -1,0 +1,150 @@
+---
+
+import { getCollection } from "astro:content";
+import { categoryNames } from "@/content.config";
+
+import Layout from "../../layouts/Layout.astro";
+import TechCoin from "../../components/TechCoin.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+
+  return projects.map((project) => ({
+    params: { id: project.id }
+  }));
+}
+
+const { id } = Astro.params;
+
+const projects = await getCollection("projects");
+const technologies = await getCollection("technologies");
+
+const projectEntry = projects.find((p) => p.id === id);
+
+if (!projectEntry) return Astro.redirect("/");
+
+const project = projectEntry.data;
+
+const techList = technologies.map(t => t.data);
+
+const projectTech = techList.filter(t =>
+  project.tech.includes(t.id)
+);
+
+const techByCategory = {
+  languages: projectTech.filter(t => t.category === "Programming Languages").sort((a, b) => a.order - b.order),
+  frameworks: projectTech.filter(t => t.category === "Frameworks").sort((a, b) => a.order - b.order),
+  tools: projectTech.filter(t => t.category === "Tools").sort((a, b) => a.order - b.order),
+  deploy: projectTech.filter(t => t.category === "DevOps").sort((a, b) => a.order - b.order),
+};
+
+---
+
+<Layout>
+  <section class="w-full min-h-screen bg-[#101010] flex items-center justify-center">
+    <div class="flex items-center justify-center flex-col text-center p-6 w-full max-w-5xl">
+
+      <img src={project.image} class="w-1/2 rounded-xl mb-4" />
+
+      <div class="w-full flex flex-col mb-4 text-left">
+        <span class="text-sm text-white/80">{project.year}</span>
+        <h2 class="neon-text text-2xl font-bold">{project.title}</h2>
+      </div>
+
+      <div class="w-full mb-4">
+        <p id="desc" class="text-left text-gray-300 text-sm leading-relaxed line-clamp-3">
+          {project.description}
+        </p>
+        <button id="toggle-desc" class="neon-link text-xs mt-2">
+          Ver más
+        </button>
+      </div>
+
+      <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+
+        <div class="neon-border w-full rounded-2xl px-4 py-2">
+          <h3 class="text-left text-xs text-gray-400 mb-2">Lenguajes</h3>
+          <div class="flex gap-2 flex-wrap">
+            {techByCategory.languages?.map((tech) => (
+              <TechCoin
+                name={tech.name}
+                icon={tech.icon}
+                size="sm"
+              />
+            ))}
+          </div>
+        </div>
+
+        <div class="neon-border w-full rounded-2xl px-4 py-2">
+          <h3 class="text-left text-xs text-gray-400 mb-2">Frameworks</h3>
+          <div class="flex gap-2 flex-wrap">
+            {techByCategory.frameworks?.map((tech) => (
+              <TechCoin
+                name={tech.name}
+                icon={tech.icon}
+                size="sm"
+              />
+            ))}
+          </div>
+        </div>
+
+        <div class="neon-border w-full rounded-2xl px-4 py-2">
+          <h3 class="text-left text-xs text-gray-400 mb-2">Herramientas</h3>
+          <div class="flex gap-2 flex-wrap">
+            {techByCategory.tools?.map((tech) => (
+              <TechCoin
+                name={tech.name}
+                icon={tech.icon}
+                size="sm"
+              />
+            ))}
+          </div>
+        </div>
+
+        <div class="neon-border w-full rounded-2xl px-4 py-2">
+          <h3 class="text-left text-xs text-gray-400 mb-2">Deploy</h3>
+          <div class="flex gap-2 flex-wrap">
+            {techByCategory.deploy?.map((tech) => (
+              <TechCoin
+                name={tech.name}
+                icon={tech.icon}
+                size="sm"
+              />
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex gap-4">
+        {project.repo ? <a href="${project.repo}" target="_blank" class="neon-link sm:w-auto text-center">Ver Repositorio</a> : ""}
+        {project.demo ? <a href="${project.demo}" target="_blank" class="neon-link sm:w-auto text-center">Ver Demo</a> : ""}
+        {project.deploy ? <a href="${project.deploy}" target="_blank" class="neon-link sm:w-auto text-center">Ver Despliegue</a> : ""}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script lang="ts" is:inline>
+  const desc = document.getElementById("desc");
+  const toggleBtn = document.getElementById("toggle-desc");
+
+  if (desc && toggleBtn) {
+    let expanded = false;
+
+    requestAnimationFrame(() => {
+      if (desc.scrollHeight <= desc.clientHeight) {
+        toggleBtn.style.display = "none";
+      }
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      expanded = !expanded;
+
+      desc.classList.toggle("line-clamp-3");
+
+      toggleBtn.textContent = expanded ? "Ver menos" : "Ver más";
+    });
+  }
+</script>
+

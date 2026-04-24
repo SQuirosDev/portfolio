@@ -1,18 +1,18 @@
 {
   "id": "portafolio-profesional-v3",
   "title": "Portafolio Profesional v3",
-  "description": "",
+  "description": "lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
   "year": "2026",
-  "image": "",
+  "image": "/images/projects/portafolio_v3.png",
   "tech": [
-    35,
-    36,
-    34
+    "astro",
+    "tailwind",
+    "typescript"
   ],
   "mainTech": [
-    35,
-    36,
-    34
+    "astro",
+    "tailwind",
+    "typescript"
   ],
   "repo": "https://github.com/SQuirosDev/Professional-Portfolio-v3",
   "demo": "",

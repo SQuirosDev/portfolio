@@ -1,72 +1,87 @@
 ---
+
+import { getCollection } from "astro:content";
+
+import SocialIcon from "@/components/SocialIcons.astro";
+
+const profile = await getCollection("profile");
+const networks = await getCollection("networks");
+
+const user = profile[0].data;
+
+const orderedNetworks = networks
+  .filter((n) => n.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
 const portfolioPages = [
   { href: "/", label: "Inicio" },
-  { href: "/certificados", label: "Certificados" },
-  { href: "/tecnologias", label: "Tecnologias" },
-  { href: "/proyectos", label: "Proyectos" },
+  { href: "/certificates", label: "Certificados" },
+  { href: "/technologies", label: "Tecnologias" },
+  { href: "/projects", label: "Proyectos" },
 ];
 
-const socialLinks = [
-  { href: "https://github.com/", label: "GitHub" },
-  { href: "https://linkedin.com/in/", label: "LinkedIn" },
-  { href: "https://instagram.com/", label: "Instagram" },
-];
 ---
 
 <footer class="neon-border-top max-w px-6 py-8 md:px-8 md:py-10">
+
   <div class="grid gap-10 md:grid-cols-2 xl:grid-cols-4">
+
     <section class="space-y-4">
       <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-200">Portafolio</p>
       <div>
-        <h2 class="neon-text text-2xl font-bold">Sebastian</h2>
-        <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
-          Full-Stack Developer | Backend & Database | AI Engineer | Final-Year Systems Engineering Student
-        </p>
+        <h2 class="neon-text text-2xl font-bold">{user.name}</h2>
+        <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">{user.role}</p>
       </div>
     </section>
 
-      <section class="space-y-4">
-        <h3 class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-200">Contacto</h3>
-        <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-700 dark:text-gray-300">
-          <li>
+    <section class="space-y-4">
+      <h3 class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-200">Contacto</h3>
+      <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-700 dark:text-gray-300">
+        <li>
+          <a href={`mailto:${user.email}`}>
             <span class="block text-xs uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">Correo</span>
-            <a class="neon-link" href="mailto:tucorreo@ejemplo.com">tucorreo@ejemplo.com</a>
-          </li>
-          <li>
-          <span class="block text-xs uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">Telefono</span>
-          <a class="neon-link" href="tel:+50600000000">+506 0000-0000</a>
+            <p class="neon-link">{user.email}</p>
+          </a>
         </li>
       </ul>
     </section>
 
-      <section class="space-y-4">
-        <h3 class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-200">Redes</h3>
-        <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-          {socialLinks.map(({ href, label }) => (
-            <li>
-              <a class="neon-link" href={href} target="_blank" rel="noreferrer">
-                {label}
+    <section class="space-y-4">
+      <h3 class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-200">Redes</h3>
+      <div class="flex gap-4">
+        {orderedNetworks.map((net) => (
+          <a 
+            href={net.data.url}
+            target="_blank"
+            class="neon-border-hover neon-border-clic w-10 h-10 rounded-full flex items-center justify-center bg-[#101010] shadow-[0_0_10px_rgba(255,255,255,0.6)]"
+          >
+            <SocialIcon
+                id={net.data.id}
+                url={net.data.url}
+                label={net.data.label}
+            />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h3 class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-200">Paginas</h3>
+      <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        {portfolioPages.map(({ href, label }) => (
+          <li>
+            <a class="neon-link" href={href}>
+              {label}
             </a>
           </li>
         ))}
       </ul>
     </section>
 
-      <section class="space-y-4">
-        <h3 class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-200">Paginas</h3>
-        <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-          {portfolioPages.map(({ href, label }) => (
-            <li>
-              <a class="neon-link" href={href}>
-                {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
   </div>
 
   <div class="mt-8 border-t border-white/10 pt-4 text-center text-xs tracking-[0.2em] text-gray-500 dark:text-gray-400">
     © 2026 Sebastian Quiros. Todos los derechos reservados.
   </div>
+
 </footer>

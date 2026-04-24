@@ -29,11 +29,11 @@ body {
   transition: all 0.2s ease;
 }
 
-.neon-border:hover {
+.neon-border-hover:hover {
   transform: scale(1.05);
 }
 
-.neon-border:active {
+.neon-border-clic:active {
   transform: scale(0.95);
 }
 
@@ -47,13 +47,6 @@ body {
   border-bottom: 1px solid var(--neon-border);
   box-shadow: var(--glow-neon);
   backdrop-filter: blur(14px);
-}
-
-.neon-border-img {
-  border: 1px solid var(--neon-border);
-  box-shadow: var(--glow-neon);
-  backdrop-filter: blur(14px);
-  transition: all 0.2s ease;
 }
 
 .neon-text {
@@ -139,9 +132,11 @@ body {
 }
 
 .coin {
+  /*
   width: 100px;
   height: 100px;
   margin-right: 1.5rem;
+  */
   flex-shrink: 0;
 }
 
@@ -159,4 +154,8 @@ body {
 
 .coin:hover .coin-face {
   transform: scale(1.05);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }

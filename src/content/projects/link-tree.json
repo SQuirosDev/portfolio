@@ -5,15 +5,15 @@
   "year": "2024",
   "image": "/images/projects/linktree.png",
   "tech": [
-    3,
-    4,
-    15,
-    17,
-    24
+    "html",
+    "css",
+    "bootstrap",
+    "vscode",
+    "github"
   ],
   "mainTech": [
-    3,
-    4
+    "html",
+    "css"
   ],
   "repo": "https://github.com/SQuirosDev/Link-Tree",
   "demo": "https://youtu.be/dDzvXziqOEM?si=u_9Q42quFOu-t8J_",

@@ -5,20 +5,20 @@
   "year": "2025",
   "image": "/images/projects/ecommerce.png",
   "tech": [
-    6,
-    1,
-    8,
-    11,
-    16,
-    20,
-    18,
-    25
+    "sql",
+    "c-sharp",
+    "xaml",
+    "net",
+    "maui",
+    "sqlserver",
+    "vs2022",
+    "azure"
   ],
   "mainTech": [
-    20,
-    1,
-    16,
-    25
+    "sqlserver",
+    "c-sharp",
+    "maui",
+    "azure"
   ],
   "repo": "https://github.com/SQuirosDev/E-Commerce-Mobile-App",
   "demo": "https://youtu.be/yXA1ESIHlZw?si=7Ou0UMTO3r4OBwN2",

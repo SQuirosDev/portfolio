@@ -2,7 +2,7 @@
   "id": "vscode",
   "name": "VS Code",
   "category": "Tools",
-  "icon": "/images/technologies/vs_code.svg",
+  "icon": "/images/technologies/vscode.svg",
   "hello": "",
   "featured": false,
   "know": true,

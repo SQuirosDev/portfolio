@@ -3,15 +3,15 @@
 import { getCollection } from "astro:content";
 import { categoryNames } from "@/content.config";
 
-
 import Layout from "../layouts/Layout.astro";
 import SocialIcon from "@/components/SocialIcons.astro";
 import TechCoin from "@/components/TechCoin.astro";
-
+import ProjectCard from "@/components/ProjectCard.astro";
 
 const profile = await getCollection("profile");
 const networks = await getCollection("networks");
 const technologies = await getCollection("technologies");
+const projects = await getCollection("projects");
 
 const user = profile[0].data;
 
@@ -34,6 +34,10 @@ const featuredTech = technologies
     return a.data.order - b.data.order;
   });
 
+const featuredProjects = projects
+  .filter((p) => p.data.featured && p.data.show)
+  .sort((a, b) => a.data.order - b.data.order);
+
 ---
 
 <Layout>
@@ -47,7 +51,7 @@ const featuredTech = technologies
       <!-- IMAGEN -->
       <div class="w-full md:w-1/2 flex items-center justify-center p-10">
         <img
-          class="neon-border-img bg-[#101010] w-70 h-70 object-contain rounded-full"
+          class="neon-border bg-[#101010] w-70 h-70 object-contain rounded-full"
           src={user.image}
           alt={user.name}
         />
@@ -65,7 +69,7 @@ const featuredTech = technologies
             <a 
               href={net.data.url}
               target="_blank"
-              class="neon-border w-10 h-10 rounded-full flex items-center justify-center bg-[#101010]"
+              class="neon-border neon-border-hover neon-border-clic w-10 h-10 rounded-full flex items-center justify-center bg-[#101010]"
             >
               <SocialIcon
                   id={net.data.id}
@@ -97,10 +101,10 @@ const featuredTech = technologies
       </p>
 
       <!-- EMAIL -->
-      <div class="neon-border rounded-3xl text-left px-6 py-2">
+      <a class="neon-border neon-border-hover neon-border-clic rounded-3xl text-left px-6 py-2" href={`mailto:${user.email}`}>
         <span class="text-xs text-gray-400">Correo</span>
         <p class="text-sm break-all">{user.email}</p>
-      </div>
+      </a>
 
       <!-- REDES -->
       <div class="flex justify-center gap-4 mt-6 flex-wrap max-w-xl">
@@ -109,7 +113,7 @@ const featuredTech = technologies
             href={net.data.url} 
             target="_blank"
             rel="noopener noreferrer"
-            class="neon-border w-50 rounded-2xl flex items-center justify-center px-5 py-3 gap-2.5 md:w-auto"
+            class="neon-border neon-border-hover neon-border-clic w-50 rounded-2xl flex items-center justify-center px-5 py-3 gap-2.5 md:w-auto"
           >
             <SocialIcon 
                 id={net.data.id} 
@@ -128,7 +132,7 @@ const featuredTech = technologies
           target="_blank" 
           class="neon-link sm:w-auto text-center"
         >
-          Mas Informacion
+          Más Información
         </a>
 
         <a 
@@ -167,7 +171,7 @@ const featuredTech = technologies
           {[...featuredTech].reverse().concat([...featuredTech].reverse()).map((tech) => (
             <TechCoin 
               name={tech.data.name} 
-              icon={tech.data.icon} 
+              icon={tech.data.icon}
             />
           ))}
         </div>
@@ -180,7 +184,7 @@ const featuredTech = technologies
           href="/technologies" 
           class="neon-link w-full sm:w-auto text-center"
         >
-          Mas Tecnologias
+          Más Tecnologías
         </a>
       </div>
 
@@ -195,8 +199,25 @@ const featuredTech = technologies
       <h1 class="neon-text text-4xl md:text-5xl font-bold">Proyectos</h1>
 
       <!-- CARTAS -->
-      <div>
+      <!-- DESKTOP GRID -->
+      <div class="hidden md:grid grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+        {featuredProjects.map(p => <ProjectCard project={p.data} technologies={technologies.map(t => t.data)} />)}
+      </div>
 
+      <!-- MOBILE CAROUSEL -->
+      <div class="md:hidden relative mt-6">
+        <div class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4">
+          {featuredProjects.map(p => (
+            <div class="min-w-[80%] snap-center">
+              <ProjectCard project={p.data} />
+            </div>
+          ))}
+        </div>
+
+        <!-- Indicador -->
+        <div class="flex justify-center mt-4 text-white/40 text-sm">
+          ← Desliza →
+        </div>
       </div>
 
       <!-- BOTONES -->
@@ -205,7 +226,7 @@ const featuredTech = technologies
           href="/projects" 
           class="neon-link w-full sm:w-auto text-center"
         >
-          Mas Proyectos
+          Más Proyectos
         </a>
       </div>
 

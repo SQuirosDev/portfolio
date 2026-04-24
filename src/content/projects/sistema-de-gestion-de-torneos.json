@@ -5,14 +5,14 @@
   "year": "2026",
   "image": "",
   "tech": [
-    9,
-    32,
-    33
+    "sqlite",
+    "c-plus-plus",
+    "qt"
   ],
   "mainTech": [
-    32,
-    9,
-    33
+    "sqlite",
+    "c-plus-plus",
+    "qt"
   ],
   "repo": "https://github.com/SQuirosDev/Tournament-and-Shift-Management-System",
   "demo": "",
