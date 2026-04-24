@@ -1,0 +1,15 @@
+---
+interface Props {
+  name: string;
+  icon: string;
+}
+
+const { name, icon } = Astro.props;
+---
+
+<div class="coin">
+  <div class="coin-face neon-border">
+    <img src={icon} alt={name} class="w-12 h-12 mb-1" />
+    <p class="text-xs text-white">{name}</p>
+  </div>
+</div>

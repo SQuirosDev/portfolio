@@ -6,6 +6,8 @@ import { categoryNames } from "@/content.config";
 
 import Layout from "../layouts/Layout.astro";
 import SocialIcon from "@/components/SocialIcons.astro";
+import TechCoin from "@/components/TechCoin.astro";
+
 
 const profile = await getCollection("profile");
 const networks = await getCollection("networks");
@@ -153,24 +155,20 @@ const featuredTech = technologies
         <!-- ROW 1 -->
         <div class="carousel-row">
           {[...featuredTech, ...featuredTech].map((tech) => (
-            <div class="coin">
-              <div class="coin-face neon-border">
-                <img src={tech.data.icon} class="w-12 h-12 mb-1" />
-                <p class="text-xs text-white">{tech.data.name}</p>
-              </div>
-            </div>
+            <TechCoin 
+              name={tech.data.name} 
+              icon={tech.data.icon} 
+            />
           ))}
         </div>
 
         <!-- ROW 2 (lista invertida REAL) -->
         <div class="carousel-row reverse">
           {[...featuredTech].reverse().concat([...featuredTech].reverse()).map((tech) => (
-            <div class="coin">
-              <div class="coin-face neon-border">
-                <img src={tech.data.icon} class="w-12 h-12 mb-1" />
-                <p class="text-xs text-white">{tech.data.name}</p>
-              </div>
-            </div>
+            <TechCoin 
+              name={tech.data.name} 
+              icon={tech.data.icon} 
+            />
           ))}
         </div>
 
