@@ -42,13 +42,13 @@ const techByCategory = {
 
 <Layout>
   <section class="w-full min-h-screen bg-[#101010] flex items-center justify-center">
-    <div class="flex items-center justify-center flex-col text-center p-6 w-full max-w-5xl">
+    <div class="flex items-center justify-center flex-col p-6 w-full max-w-5xl">
 
-      <img src={project.image} class="w-1/2 rounded-xl mb-4" />
+      <img transition:name={`img-${project.id}`} src={project.image} class="w-1/2 rounded-xl mb-4" />
 
       <div class="w-full flex flex-col mb-4 text-left">
         <span class="text-sm text-white/80">{project.year}</span>
-        <h2 class="neon-text text-2xl font-bold">{project.title}</h2>
+        <h2 transition:name={`title-${project.id}`} class="neon-text text-2xl font-bold">{project.title}</h2>
       </div>
 
       <div class="w-full mb-4">

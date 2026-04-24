@@ -48,6 +48,7 @@ const mainTech = project.mainTech
     <!-- Imagen -->
     <div class="relative">
       <img
+        transition:name={`img-${project.id}`}
         src={project.image}
         alt={project.title}
         class="w-full h-44 object-cover"
@@ -66,7 +67,7 @@ const mainTech = project.mainTech
   
       <!-- Header -->
       <div class="flex items-center justify-between mb-2">
-        <h3 class="min-h-14 text-left text-white text-lg font-semibold">
+        <h3 transition:name={`title-${project.id}`} class="min-h-14 text-left text-white text-lg font-semibold">
           {project.title}
         </h3>
   
