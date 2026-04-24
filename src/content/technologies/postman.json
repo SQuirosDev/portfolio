@@ -4,7 +4,7 @@
   "category": "Tools",
   "icon": "/images/technologies/postman.svg",
   "hello": "",
-  "featured": false,
+  "featured": true,
   "know": true,
   "order": 8
 }

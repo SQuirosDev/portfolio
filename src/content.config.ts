@@ -3,6 +3,7 @@ import { z } from 'astro/zod'
 import { glob } from "astro/loaders";
 
 const iconNames = ["linkedin", "github", "credly", "youtube"] as const;
+export const categoryNames = ["Programming Languages", "Frameworks", "Tools", "DevOps", "Other Technologies"] as const;
 
 const profile = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/profile" }),
@@ -34,13 +35,14 @@ const networks = defineCollection({
 const technologies = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/technologies" }),
   schema: z.object({
-    id: z.number(),
+    id: z.string(),
     name: z.string(),
-    category: z.string(),
+    category: z.enum(categoryNames),
     icon: z.string(),
     hello: z.string(),
     featured: z.boolean(),
-    know: z.boolean()
+    know: z.boolean(),
+    order:z.number()
   })
 });
 

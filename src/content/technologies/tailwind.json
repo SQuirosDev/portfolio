@@ -2,7 +2,7 @@
   "id": "tailwind",
   "name": "Tailwind",
   "category": "Frameworks",
-  "icon": "",
+  "icon": "/images/technologies/tailwind.svg",
   "hello": "",
   "featured": true,
   "know": true,

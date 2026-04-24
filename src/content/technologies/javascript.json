@@ -2,7 +2,7 @@
   "id": "javascript",
   "name": "JavaScript",
   "category": "Programming Languages",
-  "icon": "/images/technologies/js.svg",
+  "icon": "/images/technologies/javascript.svg",
   "hello": "console.log('Hola JavaScript');",
   "featured": true,
   "know": true,

@@ -1,28 +1,48 @@
 ---
 
 import { getCollection } from "astro:content";
+import { categoryNames } from "@/content.config";
+
 
 import Layout from "../layouts/Layout.astro";
 import SocialIcon from "@/components/SocialIcons.astro";
 
 const profile = await getCollection("profile");
 const networks = await getCollection("networks");
+const technologies = await getCollection("technologies");
 
 const user = profile[0].data;
+
 const orderedNetworks = networks
   .filter((n) => n.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
 
+const featuredTech = technologies
+  .filter((tech) => tech.data.featured)
+  .sort((a, b) => {
+    const categoryA = categoryNames.indexOf(a.data.category);
+    const categoryB = categoryNames.indexOf(b.data.category);
+
+    // 1. Orden por categoría definida
+    if (categoryA !== categoryB) {
+      return categoryA - categoryB;
+    }
+
+    // 2. Orden interno
+    return a.data.order - b.data.order;
+  });
+
 ---
 
 <Layout>
+
   <!-- PRESENTACION -->
-  <section
-    class="w-full min-h-screen bg-black flex items-center justify-center px-6"
-  >
-    <div
-      class="w-full max-w-6xl rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_0_40px_rgba(255,255,255,0.08)] flex flex-col md:flex-row overflow-hidden"
-    >
+  <section class="w-full min-h-screen bg-black flex items-center justify-center px-6">
+
+    <!-- CARTA PRESENTACION -->
+    <div class="w-full max-w-6xl rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_0_40px_rgba(255,255,255,0.08)] flex flex-col md:flex-row overflow-hidden">
+
+      <!-- IMAGEN -->
       <div class="w-full md:w-1/2 flex items-center justify-center p-10">
         <img
           class="neon-border-img bg-[#101010] w-70 h-70 object-contain rounded-full"
@@ -30,6 +50,8 @@ const orderedNetworks = networks
           alt={user.name}
         />
       </div>
+
+      <!-- INFORMACION -->
       <div class="w-full md:w-1/2 flex flex-col justify-center p-10">
         <p class="text-sm text-gray-400">Hola, soy</p>
         <h1 class="neon-text text-4xl md:text-5xl font-bold">{user.name}</h1>
@@ -52,75 +74,144 @@ const orderedNetworks = networks
           ))}
         </div>
       </div>
+
     </div>
   </section>
 
   <div class="w-full h-32 bg-linear-to-b from-black to-[#101010]"></div>
 
   <!-- SOBRE MI -->
-<section class="w-full min-h-screen bg-[#101010] flex items-center justify-center">
-  <div class="flex items-center justify-center flex-col text-center px-6 w-full max-w-5xl">
-    
-    <!-- TITULO -->
-    <h1 class="neon-text text-4xl md:text-5xl font-bold">
-      {user.about.title}
-    </h1>
+  <section class="w-full min-h-screen bg-[#101010] flex items-center justify-center">
+    <div class="flex items-center justify-center flex-col text-center px-6 w-full max-w-5xl">
+      
+      <!-- TITULO -->
+      <h1 class="neon-text text-4xl md:text-5xl font-bold">
+        {user.about.title}
+      </h1>
 
-    <!-- TEXTO -->
-    <p class="max-w-2xl md:max-w-6xl my-6 text-gray-300 leading-relaxed text-sm md:text-base">
-      {user.about.text}
-    </p>
+      <!-- TEXTO -->
+      <p class="max-w-2xl md:max-w-6xl my-6 text-gray-300 leading-relaxed text-sm md:text-base">
+        {user.about.text}
+      </p>
 
-    <!-- EMAIL -->
-    <div class="neon-border rounded-3xl text-left px-6 py-2">
-      <span class="text-xs text-gray-400">Correo</span>
-      <p class="text-sm break-all">{user.email}</p>
-    </div>
+      <!-- EMAIL -->
+      <div class="neon-border rounded-3xl text-left px-6 py-2">
+        <span class="text-xs text-gray-400">Correo</span>
+        <p class="text-sm break-all">{user.email}</p>
+      </div>
 
-    <!-- REDES -->
-    <div class="flex justify-center gap-4 mt-6 flex-wrap max-w-xl">
-      {orderedNetworks.map((net) => (
+      <!-- REDES -->
+      <div class="flex justify-center gap-4 mt-6 flex-wrap max-w-xl">
+        {orderedNetworks.map((net) => (
+          <a 
+            href={net.data.url} 
+            target="_blank"
+            rel="noopener noreferrer"
+            class="neon-border w-50 rounded-2xl flex items-center justify-center px-5 py-3 gap-2.5 md:w-auto"
+          >
+            <SocialIcon 
+                id={net.data.id} 
+                url={net.data.url} 
+                label={net.data.label} 
+            />
+            <p class="text-sm md:text-base whitespace-nowrap">{net.data.label}</p>
+          </a>
+        ))}
+      </div>
+
+      <!-- BOTONES -->
+      <div class="flex flex-col sm:flex-row justify-center gap-4 mt-6">
         <a 
-          href={net.data.url} 
-          target="_blank"
-          rel="noopener noreferrer"
-          class="neon-border w-50 rounded-2xl flex items-center justify-center px-5 py-3 gap-2.5 md:w-auto">
-          <SocialIcon 
-              id={net.data.id} 
-              url={net.data.url} 
-              label={net.data.label} 
-          />
-          <p class="text-sm md:text-base whitespace-nowrap">
-            {net.data.label}
-          </p>
+          href={orderedNetworks[0].data.url} 
+          target="_blank" 
+          class="neon-link sm:w-auto text-center"
+        >
+          Mas Informacion
         </a>
-      ))}
+
+        <a 
+          href="/certificates" 
+          class="neon-link w-full sm:w-auto text-center"
+        >
+          Certificados
+        </a>
+      </div>
+
     </div>
-
-    <!-- BOTONES -->
-    <div class="flex flex-col sm:flex-row justify-center gap-4 mt-6">
-      <a 
-        href={orderedNetworks[0].data.url} 
-        target="_blank" 
-        class="neon-link sm:w-auto text-center"
-      >
-        Mas Informacion
-      </a>
-
-      <a 
-        href="/certificates" 
-        class="neon-link w-full sm:w-auto text-center"
-      >
-        Certificados
-      </a>
-    </div>
-
-  </div>
-</section>
+  </section>
 
   <!-- TECNOLOGIAS -->
-  <section class="w-full min-h-screen bg-[#101010]">TECNOLOGIAS</section>
+  <section class="w-full min-h-screen bg-[#101010] flex items-center justify-center">
+    <div class="flex items-center justify-center flex-col text-center w-full">
+
+      <!-- TITULO -->
+      <h1 class="neon-text text-4xl md:text-5xl font-bold">Tecnologias</h1>
+
+      <!-- MONEDAS -->
+      <div class="carousel mt-6 py-2">
+
+        <!-- ROW 1 -->
+        <div class="carousel-row">
+          {[...featuredTech, ...featuredTech].map((tech) => (
+            <div class="coin">
+              <div class="coin-face neon-border">
+                <img src={tech.data.icon} class="w-12 h-12 mb-1" />
+                <p class="text-xs text-white">{tech.data.name}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- ROW 2 (lista invertida REAL) -->
+        <div class="carousel-row reverse">
+          {[...featuredTech].reverse().concat([...featuredTech].reverse()).map((tech) => (
+            <div class="coin">
+              <div class="coin-face neon-border">
+                <img src={tech.data.icon} class="w-12 h-12 mb-1" />
+                <p class="text-xs text-white">{tech.data.name}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+
+      <!-- BOTONES -->
+      <div class="flex flex-col sm:flex-row justify-center gap-4 mt-6">
+        <a 
+          href="/technologies" 
+          class="neon-link w-full sm:w-auto text-center"
+        >
+          Mas Tecnologias
+        </a>
+      </div>
+
+    </div>
+  </section>
 
   <!-- PROYECTOS -->
-  <section class="w-full min-h-screen bg-[#101010]">PROYECTOS</section>
+  <section class="w-full min-h-screen bg-[#101010] flex items-center justify-center">
+    <div class="flex items-center justify-center flex-col text-center px-6 w-full max-w-5xl">
+
+      <!-- TITULO -->
+      <h1 class="neon-text text-4xl md:text-5xl font-bold">Proyectos</h1>
+
+      <!-- CARTAS -->
+      <div>
+
+      </div>
+
+      <!-- BOTONES -->
+      <div class="flex flex-col sm:flex-row justify-center gap-4 mt-6">
+        <a 
+          href="/projects" 
+          class="neon-link w-full sm:w-auto text-center"
+        >
+          Mas Proyectos
+        </a>
+      </div>
+
+    </div>
+  </section>
+
 </Layout>

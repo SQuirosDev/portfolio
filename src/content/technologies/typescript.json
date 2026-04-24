@@ -2,7 +2,7 @@
   "id": "typescript",
   "name": "TypeScript",
   "category": "Programming Languages",
-  "icon": "",
+  "icon": "/images/technologies/typescript.svg",
   "hello": "",
   "featured": true,
   "know": true,

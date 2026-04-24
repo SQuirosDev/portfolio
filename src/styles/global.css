@@ -111,26 +111,52 @@ body {
   opacity: 1;
 }
 
-
-
-
-.neon-button {
-  border: 1px solid var(--neon-border);
-  background: color-mix(in srgb, var(--neon-surface) 100%, transparent);
-  box-shadow: var(--glow-neon);
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease,
-    border-color 180ms ease;
+.carousel {
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-.neon-button:hover,
-.neon-button:focus-visible {
-  transform: translateY(-1px);
-  border-color: rgba(125, 211, 252, 0.65);
-  box-shadow:
-    inset 0 0 7px #ffffff,
-    inset 0 0 7px #7dd3fc,
-    0 0 8px #7dd3fc,
-    0 0 16px #1e7fa8;
+.carousel-row {
+  display: flex;
+  width: max-content;
+  animation: scroll 40s linear infinite; /* MÁS LENTO */
+}
+
+.carousel-row.reverse {
+  animation-direction: reverse;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.coin {
+  width: 100px;
+  height: 100px;
+  margin-right: 1.5rem;
+  flex-shrink: 0;
+}
+
+.coin-face {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #101010;
+  transition: all 0.3s ease;
+}
+
+.coin:hover .coin-face {
+  transform: scale(1.05);
 }

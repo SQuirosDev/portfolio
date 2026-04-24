@@ -2,7 +2,7 @@
   "id": "net",
   "name": ".Net",
   "category": "Frameworks",
-  "icon": "/images/technologies/net.svg",
+  "icon": "/images/technologies/dotnetcore.svg",
   "hello": "",
   "featured": true,
   "know": true,

@@ -2,7 +2,7 @@
   "id": "csharp",
   "name": "C#",
   "category": "Programming Languages",
-  "icon": "/images/technologies/c_sharp.svg",
+  "icon": "/images/technologies/csharp.svg",
   "hello": "Console.WriteLine(\"Hola C#\");",
   "featured": true,
   "know": true,

@@ -2,7 +2,7 @@
   "id": "sqlite",
   "name": "SQLite",
   "category": "Tools",
-  "icon": "",
+  "icon": "/images/technologies/sqlite.svg",
   "hello": "",
   "featured": true,
   "know": true,
