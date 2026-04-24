@@ -66,9 +66,23 @@ const projects = defineCollection({
   })
 });
 
+const certificates = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/certificates" }),
+  schema: z.object({
+    id: z.string(),
+    title: z.string(),
+    issuer: z.string(),
+    year: z.string(),
+    image: z.string(),
+    url: z.string(),
+    order: z.number()
+  })
+});
+
 export const collections = {
   profile,
   networks,
   technologies,
-  projects
+  projects,
+  certificates
 };
