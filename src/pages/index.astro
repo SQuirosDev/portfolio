@@ -69,7 +69,7 @@ const featuredProjects = projects
             <a 
               href={net.data.url}
               target="_blank"
-              class="neon-border neon-border-hover neon-border-clic w-10 h-10 rounded-full flex items-center justify-center bg-[#101010]"
+              class="neon-border hover clic w-10 h-10 rounded-full flex items-center justify-center bg-[#101010]"
             >
               <SocialIcon
                   id={net.data.id}
@@ -101,7 +101,7 @@ const featuredProjects = projects
       </p>
 
       <!-- EMAIL -->
-      <a class="neon-border neon-border-hover neon-border-clic rounded-3xl text-left px-6 py-2" href={`mailto:${user.email}`}>
+      <a class="neon-border hover clic rounded-3xl text-left px-6 py-2" href={`mailto:${user.email}`}>
         <span class="text-xs text-gray-400">Correo</span>
         <p class="text-sm break-all">{user.email}</p>
       </a>
@@ -113,7 +113,7 @@ const featuredProjects = projects
             href={net.data.url} 
             target="_blank"
             rel="noopener noreferrer"
-            class="neon-border neon-border-hover neon-border-clic w-50 rounded-2xl flex items-center justify-center px-5 py-3 gap-2.5 md:w-auto"
+            class="neon-border hover clic w-50 rounded-2xl flex items-center justify-center px-5 py-3 gap-2.5 md:w-auto"
           >
             <SocialIcon 
                 id={net.data.id} 
@@ -157,7 +157,7 @@ const featuredProjects = projects
       <div class="carousel mt-6 py-2">
 
         <!-- ROW 1 -->
-        <div class="carousel-row">
+        <div class="carousel-row fast">
           {[...featuredTech, ...featuredTech].map((tech) => (
             <TechCoin 
               name={tech.data.name} 
@@ -167,7 +167,7 @@ const featuredProjects = projects
         </div>
 
         <!-- ROW 2 (lista invertida REAL) -->
-        <div class="carousel-row reverse">
+        <div class="carousel-row fast reverse">
           {[...featuredTech].reverse().concat([...featuredTech].reverse()).map((tech) => (
             <TechCoin 
               name={tech.data.name} 

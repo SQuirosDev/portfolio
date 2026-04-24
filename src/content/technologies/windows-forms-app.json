@@ -2,7 +2,7 @@
   "id": "windows-forms-app",
   "name": "Windows Forms App",
   "category": "Frameworks",
-  "icon": "/images/technologies/windows_forms_app.svg",
+  "icon": "/images/technologies/dotnet.svg",
   "hello": "",
   "featured": false,
   "know": true,

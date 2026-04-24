@@ -2,7 +2,7 @@
   "id": "pycharm",
   "name": "PyCharm",
   "category": "Tools",
-  "icon": "/images/technologies/py_charm.svg",
+  "icon": "/images/technologies/pycharm.svg",
   "hello": "",
   "featured": false,
   "know": true,

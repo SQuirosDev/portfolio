@@ -2,7 +2,7 @@
   "id": "qt",
   "name": "Qt",
   "category": "Frameworks",
-  "icon": "",
+  "icon": "/images/technologies/qt.svg",
   "hello": "",
   "featured": false,
   "know": false,

@@ -2,7 +2,7 @@
   "id": "vs2018",
   "name": "VS 2018",
   "category": "Tools",
-  "icon": "",
+  "icon": "/images/technologies/vs.svg",
   "hello": "",
   "featured": false,
   "know": true,

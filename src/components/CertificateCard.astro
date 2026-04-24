@@ -13,7 +13,7 @@ const { title, issuer, year, image, url } = Astro.props;
 <a
   href={url}
   target="_blank"
-  class="neon-border neon-border-hover neon-border-clic rounded-2xl overflow-hidden bg-[#101010]"
+  class="neon-border hover clic rounded-2xl overflow-hidden bg-[#101010]"
 >
   <!-- Imagen -->
   <div class="overflow-hidden">
@@ -30,7 +30,7 @@ const { title, issuer, year, image, url } = Astro.props;
       {title}
     </h3>
 
-    <p class="text-sm text-white/60">
+    <p class="text-sm text-white/60 mb-1">
         {year} | {issuer}
     </p>
 

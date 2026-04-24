@@ -29,11 +29,11 @@ body {
   transition: all 0.2s ease;
 }
 
-.neon-border-hover:hover {
+.neon-border.hover:hover {
   transform: scale(1.05);
 }
 
-.neon-border-clic:active {
+.neon-border.clic:active {
   transform: scale(0.95);
 }
 
@@ -115,7 +115,15 @@ body {
 .carousel-row {
   display: flex;
   width: max-content;
-  animation: scroll 40s linear infinite; /* MÁS LENTO */
+  animation: scroll linear infinite; /* MÁS LENTO */
+}
+
+.carousel-row.fast {
+  animation-duration: 40s;
+}
+
+.carousel-row.slow {
+  animation-duration: 80s;
 }
 
 .carousel-row.reverse {
@@ -158,4 +166,12 @@ body {
 
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+.footer.hover:hover {
+  transform: scale(1.05);
+}
+
+.footer.clic:active {
+  transform: scale(0.95);
 }

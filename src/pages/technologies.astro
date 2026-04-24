@@ -1,41 +1,62 @@
 ---
 
+import { getCollection } from "astro:content";
+import { categoryNames } from "@/content.config";
+
 import Layout from '../layouts/Layout.astro';
+import TechCoin from "@/components/TechCoin.astro";
+
+const technologies = await getCollection("technologies");
+
+const tech = technologies
+  .filter((tech) => tech.data.know)
+  .sort((a, b) => {
+    const categoryA = categoryNames.indexOf(a.data.category);
+    const categoryB = categoryNames.indexOf(b.data.category);
+
+    // 1. Orden por categoría definida
+    if (categoryA !== categoryB) {
+      return categoryA - categoryB;
+    }
+
+    // 2. Orden interno
+    return a.data.order - b.data.order;
+  });
 
 ---
 
 <Layout>
-    TECNOLOGIAS
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
+  <section class="w-full min-h-screen bg-[#101010] flex items-center justify-center">
+    <div class="flex items-center justify-center flex-col text-center p-6 w-full">
+
+      <!-- TITULO -->
+      <h1 class="neon-text text-4xl md:text-5xl font-bold">Tecnologias</h1>
+
+      <!-- MONEDAS -->
+      <div class="carousel mt-6 py-2">
+
+        <!-- ROW 1 -->
+        <div class="carousel-row slow">
+          {[...tech, ...tech].map((tech) => (
+            <TechCoin 
+              name={tech.data.name} 
+              icon={tech.data.icon} 
+            />
+          ))}
+        </div>
+
+        <!-- ROW 2 (lista invertida REAL) -->
+        <div class="carousel-row slow reverse">
+          {[...tech].reverse().concat([...tech].reverse()).map((tech) => (
+            <TechCoin 
+              name={tech.data.name} 
+              icon={tech.data.icon}
+            />
+          ))}
+        </div>
+
+      </div>
+
+    </div>
+  </section>
 </Layout>
