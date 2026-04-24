@@ -1,0 +1,35 @@
+{
+  "id": "aplicacion-web-de-gestion-para-restaurantes",
+  "title": "Aplicación Web de Gestión para Restaurantes",
+  "description": "Este proyecto consistió en el desarrollo de un aplicación web para la gestión de un restaurante, realizado como parte del curso de Programación Web. La aplicación incluye funcionalidades esenciales como comentarios de usuarios, facturación, reservas y un sistema de autenticación con inicio de sesión simple. Fue un proyecto de alta complejidad debido a que requería integrar backend, frontend y base de datos, lo cual representó un gran salto respecto a mi anterior experiencia desarrollando la aplicación local.<br>El desarrollo de la aplicación se hizo de forma colaborativa, siendo yo el encargado de implementar toda la lógica del backend, incluyendo la conexión con la base de datos, las validaciones de entrada y el desarrollo de APIs, además de la parte lógica del frontend para interactuar con los formularios, conectarse con los endpoints y validar los datos.<br>Este proyecto se desarrolló durante un cuatrimestre y fue una experiencia muy enriquecedora, ya que tuvimos que enfrentarnos a retos como el uso de tecnologías que no dominábamos y la creación de una base de datos que finalmente quedó en NoSQL debido a la falta de conocimientos sobre llaves primarias y foráneas. A pesar de no estar totalmente terminado como lo hubiera deseado, es un proyecto que marcó mi transición hacia el desarrollo web.",
+  "year": "2024",
+  "image": "/images/projects/sistema_restaurantes.png",
+  "tech": [
+    6,
+    1,
+    3,
+    4,
+    5,
+    11,
+    12,
+    13,
+    15,
+    20,
+    18,
+    17
+  ],
+  "mainTech": [
+    20,
+    1,
+    3,
+    4,
+    5
+  ],
+  "repo": "https://github.com/SQuirosDev/Restaurant-Management-Web-App",
+  "demo": "https://youtu.be/_fTW1c5-Rr8?si=OJzXQzWyu8e3IHrd",
+  "deploy": "",
+  "status": "Activo",
+  "featured": false,
+  "show": true,
+  "order": 2
+}

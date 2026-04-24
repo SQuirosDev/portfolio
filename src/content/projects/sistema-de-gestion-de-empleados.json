@@ -1,0 +1,22 @@
+{
+  "id": "sistema-de-gestion-de-empleados",
+  "title": "Sistema de Gestión de Empleados",
+  "description": "Este proyecto fue desarrollado como parte del curso de Programación Orientada a Objetos y representa mi primer acercamiento a la creación de aplicaciones completas. Se trata de un sistema de gestión de empleados que permite realizar operaciones básicas como agregar nuevos registros, realizar búsquedas por empleado, consultar la lista completa de empleados y calcular el salario acumulado de la empresa. <br> El proyecto fue diseñado y desarrollado durante un cuatrimestre completo. La información se almacenaba en archivos de texto, lo cual se alineaba con los requerimientos del curso y mis conocimientos en ese momento. Aunque formaba parte de un equipo, fui el único que desarrolló completamente el proyecto, desde el backend hasta el diseño del frontend. <br> Este proyecto fue un reto significativo porque fue el primero que realicé tanto a nivel personal como universitario, y en aquel momento contaba con conocimientos básicos de programación. A pesar de unas pocas funciones que quedaron pendientes por falta de experiencia, cumplió con los objetivos académicos y personales y fue un punto clave para mi crecimiento como desarrollador.",
+  "year": "2024",
+  "image": "/images/projects/sistema_gestion_empleados.png",
+  "tech": [
+    1,
+    10,
+    30
+  ],
+  "mainTech": [
+    1
+  ],
+  "repo": "https://github.com/SQuirosDev/Employee-Management-System",
+  "demo": "https://youtu.be/WJAkvEjW_1s?si=I64_yCrUhGeyTQE-",
+  "deploy": "",
+  "status": "Activo",
+  "featured": false,
+  "show": true,
+  "order": 1
+}

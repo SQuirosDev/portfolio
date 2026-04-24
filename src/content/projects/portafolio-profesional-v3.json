@@ -1,0 +1,24 @@
+{
+  "id": "portafolio-profesional-v3",
+  "title": "Portafolio Profesional v3",
+  "description": "",
+  "year": "2026",
+  "image": "",
+  "tech": [
+    35,
+    36,
+    34
+  ],
+  "mainTech": [
+    35,
+    36,
+    34
+  ],
+  "repo": "https://github.com/SQuirosDev/Professional-Portfolio-v3",
+  "demo": "",
+  "deploy": "",
+  "status": "Activo",
+  "featured": true,
+  "show": true,
+  "order": 10
+}

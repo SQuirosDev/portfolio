@@ -46,8 +46,29 @@ const technologies = defineCollection({
   })
 });
 
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/projects" }),
+  schema: z.object({
+    id: z.string(),
+    title: z.string(),
+    description: z.string(),
+    year: z.string(),
+    image: z.string(),
+    tech: z.array(z.number()),
+    mainTech: z.array(z.number()),
+    repo: z.string(),
+    demo: z.string(),
+    deploy: z.string(),
+    status: z.string(),
+    featured: z.boolean(),
+    show: z.boolean(),
+    order: z.number()
+  })
+});
+
 export const collections = {
   profile,
   networks,
-  technologies
+  technologies,
+  projects
 };

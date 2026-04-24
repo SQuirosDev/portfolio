@@ -1,0 +1,28 @@
+{
+  "id": "portafolio-profesional-v1",
+  "title": "Portafolio Profesional v1",
+  "description": "Este fue mi primer portafolio personal, desarrollado con el objetivo de mostrar de manera organizada mi información académica, habilidades tecnológicas, proyectos, certificados y currículum. Decidí construirlo como una aplicación dinámica, donde el contenido no estuviera \"quemado\" en el HTML, sino que pudiera ser gestionado mediante un JSON en JS, permitiendo la fácil actualización de los datos.<br>El desarrollo se completó en aproximadamente una semana y fue crucial para formalizar la presentación profesional de mi perfil. Además, fue el primer proyecto donde apliqué mis conocimientos en diseño y lógica de frontend, utilizando jQuery para la carga de información. Este proyecto refleja mi compromiso con la profesionalización y mejora continua, siendo un importante paso en mi transición hacia proyectos más avanzados.",
+  "year": "2024",
+  "image": "/images/projects/portafolio.png",
+  "tech": [
+    3,
+    4,
+    5,
+    13,
+    15,
+    17,
+    24
+  ],
+  "mainTech": [
+    3,
+    4,
+    5
+  ],
+  "repo": "https://github.com/SQuirosDev/Professional-Portfolio-v1",
+  "demo": "https://youtu.be/BruncxGx6m4?si=NuN02RefWV26OxyX",
+  "deploy": "https://squirosdev.github.io/PortafolioV1/",
+  "status": "Activo",
+  "featured": false,
+  "show": true,
+  "order": 3
+}

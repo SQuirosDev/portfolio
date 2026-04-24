@@ -1,0 +1,29 @@
+{
+  "id": "portafolio-profesional-v2",
+  "title": "Portafolio Profesional v2",
+  "description": "Este proyecto es la segunda versión de mi portafolio profesional, construido con el propósito de renovar el diseño, reorganizar la estructura general e incluir nuevas secciones como una presentación más visual de mis aptitudes, proyectos y logros. Construido como un proyecto personal, esta versión se actualiza cada cierto tiempo para mantenerse alineada con mis avances, incluyendo nuevas funcionalidades y posibles mejoras de diseño.<br>Al igual que con la versión anterior, desarrollé el portafolio como una aplicación dinámica, utilizando JSON, Axios y JQuery para el contenido automático y evitando tener los datos fijos en el código. Esto permite mantenerlo fácilmente y hacerlo escalable.<br>Este proyecto también fue una oportunidad para optimizar la organización interna de los archivos y mejorar la experiencia de navegación, convirtiéndolo en un punto clave para mi presencia profesional en línea.",
+  "year": "2025",
+  "image": "/images/projects/portafolio_v2.png",
+  "tech": [
+    3,
+    4,
+    5,
+    12,
+    13,
+    15,
+    17,
+    24
+  ],
+  "mainTech": [
+    3,
+    4,
+    5
+  ],
+  "repo": "https://github.com/SQuirosDev/Professional-Portfolio-v2",
+  "demo": "https://youtu.be/RG-EUUjVp8c?si=NN6aWuX9PllR8GtD",
+  "deploy": "https://squirosdev.github.io/portafolio/",
+  "status": "Activo",
+  "featured": false,
+  "show": true,
+  "order": 6
+}

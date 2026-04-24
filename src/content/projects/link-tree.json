@@ -1,0 +1,25 @@
+{
+  "id": "link-tree",
+  "title": "Link Tree",
+  "description": "Este proyecto surge como una solución personal para centralizar mi portafolio y mis redes sociales en un solo punto de acceso. Diseñado como una página rápida para ser compartida desde mi perfil de Instagram, su objetivo principal es facilitar el acceso a mi contenido profesional.<br>El desarrollo tomó alrededor de dos horas, aprovechando la experiencia adquirida en proyectos previos, y resultó una tarea ágil y eficiente. Aunque sencillo en funcionalidad, cumple perfectamente su propósito y demuestra mi capacidad para crear soluciones funcionales y bien diseñadas en cortos períodos de tiempo.",
+  "year": "2024",
+  "image": "/images/projects/linktree.png",
+  "tech": [
+    3,
+    4,
+    15,
+    17,
+    24
+  ],
+  "mainTech": [
+    3,
+    4
+  ],
+  "repo": "https://github.com/SQuirosDev/Link-Tree",
+  "demo": "https://youtu.be/dDzvXziqOEM?si=u_9Q42quFOu-t8J_",
+  "deploy": "https://squirosdev.github.io/link_tree/",
+  "status": "Activo",
+  "featured": false,
+  "show": true,
+  "order": 4
+}

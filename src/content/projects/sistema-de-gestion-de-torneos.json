@@ -1,0 +1,24 @@
+{
+  "id": "sistema-de-gestion-de-torneos",
+  "title": "Sistema de Gestion de Torneos",
+  "description": "",
+  "year": "2026",
+  "image": "",
+  "tech": [
+    9,
+    32,
+    33
+  ],
+  "mainTech": [
+    32,
+    9,
+    33
+  ],
+  "repo": "https://github.com/SQuirosDev/Tournament-and-Shift-Management-System",
+  "demo": "",
+  "deploy": "",
+  "status": "Activo",
+  "featured": false,
+  "show": true,
+  "order": 9
+}

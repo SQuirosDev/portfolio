@@ -1,0 +1,30 @@
+{
+  "id": "aplicacion-movil-de-ecommerce",
+  "title": "Aplicación Móvil de Ecommerce",
+  "description": "Este proyecto fue desarrollado como parte del curso de Programación Móvil y supuso un gran desafío y una etapa de crecimiento profesional. Se trata de una aplicación móvil de ecommerce con múltiples funcionalidades avanzadas, entre las cuales se incluyen registro con verificación por correo, inicio de sesión, recuperación de contraseñas, CRUD completo de productos y usuarios, búsquedas, filtros, chat y sistema de comentarios asociados a cada producto.<br>Uno de los aspectos más destacados del proyecto fue el intento de integración con servicios externos como Algolia (una IA) para recomendaciones automáticas de productos y MAUI Maps para incluir la ubicación geográfica de los vendedores dentro de la app. Aunque en algunos casos la integración no se logró finalizar debido a limitaciones de tiempo o recursos, se pudieron realizar múltiples pruebas y se adquirió experiencia significativa en la gestión de servicios externos.<br>Mi rol principal fue la construcción del backend (integración con la base de datos, validación de datos de entrada, creación de la API), la lógica del frontend (obtención y validación de datos de entrada y conexión con la API), realización de pruebas a la API y el despliegue de la aplicación en Azure y en un teléfono Android. Este proyecto me permitió consolidar conocimientos sobre arquitectura distribuida y despliegue en la nube, así como la gestión de equipos de desarrollo.",
+  "year": "2025",
+  "image": "/images/projects/ecommerce.png",
+  "tech": [
+    6,
+    1,
+    8,
+    11,
+    16,
+    20,
+    18,
+    25
+  ],
+  "mainTech": [
+    20,
+    1,
+    16,
+    25
+  ],
+  "repo": "https://github.com/SQuirosDev/E-Commerce-Mobile-App",
+  "demo": "https://youtu.be/yXA1ESIHlZw?si=7Ou0UMTO3r4OBwN2",
+  "deploy": "",
+  "status": "Activo",
+  "featured": true,
+  "show": true,
+  "order": 5
+}
