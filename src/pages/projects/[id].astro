@@ -116,34 +116,36 @@ const techByCategory = {
       </div>
 
       <div class="flex gap-4">
-        {project.repo ? <a href="${project.repo}" target="_blank" class="neon-link sm:w-auto text-center">Ver Repositorio</a> : ""}
-        {project.demo ? <a href="${project.demo}" target="_blank" class="neon-link sm:w-auto text-center">Ver Demo</a> : ""}
-        {project.deploy ? <a href="${project.deploy}" target="_blank" class="neon-link sm:w-auto text-center">Ver Despliegue</a> : ""}
+        {project.repo ? <a href={project.repo} target="_blank" class="neon-link sm:w-auto text-center">Ver Repositorio</a> : ""}
+        {project.demo ? <a href={project.demo} target="_blank" class="neon-link sm:w-auto text-center">Ver Demo</a> : ""}
+        {project.deploy ? <a href={project.deploy} target="_blank" class="neon-link sm:w-auto text-center">Ver Despliegue</a> : ""}
       </div>
     </div>
   </section>
 </Layout>
 
 <script lang="ts" is:inline>
-  const desc = document.getElementById("desc");
-  const toggleBtn = document.getElementById("toggle-desc");
+  document.addEventListener("astro:page-load", () => {
+    const desc = document.getElementById("desc");
+    const toggleBtn = document.getElementById("toggle-desc");
 
-  if (desc && toggleBtn) {
-    let expanded = false;
+    if (desc && toggleBtn) {
+      let expanded = false;
 
-    requestAnimationFrame(() => {
-      if (desc.scrollHeight <= desc.clientHeight) {
-        toggleBtn.style.display = "none";
-      }
-    });
+      requestAnimationFrame(() => {
+        if (desc.scrollHeight <= desc.clientHeight) {
+          toggleBtn.style.display = "none";
+        }
+      });
 
-    toggleBtn.addEventListener("click", () => {
-      expanded = !expanded;
+      toggleBtn.addEventListener("click", () => {
+        expanded = !expanded;
 
-      desc.classList.toggle("line-clamp-3");
+        desc.classList.toggle("line-clamp-3");
 
-      toggleBtn.textContent = expanded ? "Ver menos" : "Ver más";
-    });
-  }
+        toggleBtn.textContent = expanded ? "Ver menos" : "Ver más";
+      });
+    }
+  })
 </script>
 

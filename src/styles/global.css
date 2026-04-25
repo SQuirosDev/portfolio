@@ -58,7 +58,7 @@ body {
 
 .neon-link {
   position: relative;
-  color: color-mix(in srgb, currentColor 55%, transparent);
+  color: color-mix(in srgb, white 55%, transparent);
   transition:
     color 180ms ease,
     text-shadow 180ms ease,
@@ -81,7 +81,7 @@ body {
   transform: scaleX(0.4);
   transform-origin: center;
   opacity: 0;
-  background: currentColor;
+  background: white;
   box-shadow: 0 0 8px rgba(125, 211, 252, 0.75);
   transition:
     transform 180ms ease,
