@@ -60,23 +60,40 @@ const navItems = [
 </div>
 
 <script is:inline>
-  document.addEventListener("scroll", () => {
-    const currentScroll = window.pageYOffset;
+  document.addEventListener("astro:page-load", () => {
+    const navbar = document.getElementById("navbar");
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
 
-    if (currentScroll <= 50) {
-      navbar.style.transform = "translateY(0)";
+    let lastScroll = 0;
+
+    // Scroll behavior
+    window.addEventListener("scroll", () => {
+      const currentScroll = window.pageYOffset;
+
+      if (currentScroll <= 50) {
+        navbar.style.transform = "translateY(0)";
+        lastScroll = currentScroll;
+        return;
+      }
+
+      if (currentScroll > lastScroll) {
+        navbar.style.transform = "translateY(-100%)";
+      } else {
+        navbar.style.transform = "translateY(0)";
+      }
+
       lastScroll = currentScroll;
-      return;
-    }
+    });
 
-    if (currentScroll > lastScroll) {
-      navbar.style.transform = "translateY(-100%)";
-    } 
-    else {
-      navbar.style.transform = "translateY(0)";
-    }
+    // Toggle mobile menu
+    let isOpen = false;
 
-    lastScroll = currentScroll;
+    menuBtn?.addEventListener("click", () => {
+      isOpen = !isOpen;
+
+      mobileMenu.classList.toggle("-translate-y-full");
+      mobileMenu.classList.toggle("translate-y-0");
+    });
   });
 </script>
-
