@@ -3,7 +3,7 @@
   "name": "JavaScript",
   "category": "Programming Languages",
   "icon": "/images/technologies/javascript.svg",
-  "hello": "console.log('Hola JavaScript');",
+  "hello": "console.log(\"Hello JavaScript\");",
   "featured": true,
   "know": true,
   "order": 5

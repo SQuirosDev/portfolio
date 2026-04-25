@@ -3,7 +3,7 @@
   "name": "Python",
   "category": "Programming Languages",
   "icon": "/images/technologies/python.svg",
-  "hello": "print('Hola Python')",
+  "hello": "print(\"Hello Python\")",
   "featured": true,
   "know": true,
   "order": 2

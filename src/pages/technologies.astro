@@ -23,6 +23,18 @@ const tech = technologies
     return a.data.order - b.data.order;
   });
 
+const chunkSize = Math.ceil(tech.length / 3);
+
+const rows = [
+  tech.slice(0, chunkSize),
+  tech.slice(chunkSize, chunkSize * 2),
+  tech.slice(chunkSize * 2)
+];
+
+const commands = tech.filter(
+  (t) => t.data.hello && t.data.hello.trim() !== ""
+);
+
 ---
 
 <Layout>
@@ -32,31 +44,114 @@ const tech = technologies
       <!-- TITULO -->
       <h1 class="neon-text text-4xl md:text-5xl font-bold">Tecnologias</h1>
 
+      <!-- TERMINAL -->
+      <div class="w-full max-w-2xl min-h-23.5 mt-6 bg-black/80 border border-white/10 rounded-xl p-4 text-left font-mono text-sm text-cyan-300 overflow-hidden">
+        <div id="terminal"></div>
+      </div>
+
+      <script
+        type="application/json"
+        id="commands-data"
+        set:html={JSON.stringify(commands.map((c) => c.data.hello))}
+      />
+
       <!-- MONEDAS -->
       <div class="carousel mt-6 py-2">
 
-        <!-- ROW 1 -->
-        <div class="carousel-row slow">
-          {[...tech, ...tech].map((tech) => (
-            <TechCoin 
-              name={tech.data.name} 
-              icon={tech.data.icon} 
-            />
-          ))}
-        </div>
-
-        <!-- ROW 2 (lista invertida REAL) -->
-        <div class="carousel-row slow reverse">
-          {[...tech].reverse().concat([...tech].reverse()).map((tech) => (
-            <TechCoin 
-              name={tech.data.name} 
-              icon={tech.data.icon}
-            />
-          ))}
-        </div>
+        {rows.map((row, index) => (
+          <div
+            class={`carousel-row slow ${index % 2 !== 0 ? "reverse" : ""}`}
+          >
+            {[...row, ...row].map((tech) => (
+              <TechCoin
+                name={tech.data.name}
+                icon={tech.data.icon}
+              />
+            ))}
+          </div>
+        ))}
 
       </div>
 
     </div>
   </section>
 </Layout>
+
+<script lang="ts">
+  function initTerminal() {
+    const dataEl = document.getElementById("commands-data");
+    if (!dataEl) return;
+
+    const commands = JSON.parse(dataEl.textContent || "[]");
+    if (!commands.length) return;
+
+    const terminal = document.getElementById("terminal");
+    if (!terminal) return;
+
+    terminal.innerHTML = "";
+
+    let index = 0;
+
+    function typeLine(text, prefix = "", callback) {
+      let i = 0;
+      const line = document.createElement("div");
+      terminal.appendChild(line);
+
+      const interval = setInterval(() => {
+        line.textContent = prefix + text.slice(0, i);
+        i++;
+
+        if (i > text.length) {
+          clearInterval(interval);
+          if (callback) setTimeout(callback, 600);
+        }
+      }, 25);
+    }
+
+    function extractOutput(cmd) {
+      const match = cmd.match(/"([^"]+)"/);
+      return match ? match[1] : "Hola";
+    }
+
+    function runLoop() {
+      const cmd = commands[index];
+      const output = extractOutput(cmd);
+
+      // 1. comando
+      typeLine(cmd, "$ ", () => {
+
+        // 2. output
+        typeLine(output, "", () => {
+
+          setTimeout(() => {
+
+            // 3. clear
+            typeLine("clear", "$ ", () => {
+
+              setTimeout(() => {
+
+                // 4. limpiar terminal
+                terminal.innerHTML = "";
+
+                // 5. siguiente
+                index = (index + 1) % commands.length;
+
+                // 6. loop
+                runLoop();
+
+              }, 400);
+
+            });
+
+          }, 800);
+
+        });
+
+      });
+    }
+
+    runLoop();
+  }
+
+  document.addEventListener("astro:page-load", initTerminal);
+</script>

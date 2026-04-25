@@ -3,7 +3,7 @@
   "name": "SQL",
   "category": "Programming Languages",
   "icon": "/images/technologies/sql.svg",
-  "hello": "SELECT 'Hola SQL';",
+  "hello": "SELECT \"Hello SQL\";",
   "featured": true,
   "know": true,
   "order": 6

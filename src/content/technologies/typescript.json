@@ -3,7 +3,7 @@
   "name": "TypeScript",
   "category": "Programming Languages",
   "icon": "/images/technologies/typescript.svg",
-  "hello": "",
+  "hello": "console.log(\"Hello TypeScript\");",
   "featured": true,
   "know": true,
   "order": 9

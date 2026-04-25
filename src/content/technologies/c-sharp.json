@@ -3,7 +3,7 @@
   "name": "C#",
   "category": "Programming Languages",
   "icon": "/images/technologies/csharp.svg",
-  "hello": "Console.WriteLine(\"Hola C#\");",
+  "hello": "Console.WriteLine(\"Hello C#\");",
   "featured": true,
   "know": true,
   "order": 1

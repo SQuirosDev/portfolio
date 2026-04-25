@@ -3,7 +3,7 @@
   "name": "HTML",
   "category": "Programming Languages",
   "icon": "/images/technologies/html5.svg",
-  "hello": "",
+  "hello": "<H1>\"Hello HTML\"</H1>",
   "featured": false,
   "know": true,
   "order": 3

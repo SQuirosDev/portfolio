@@ -3,7 +3,7 @@
   "name": "C++",
   "category": "Programming Languages",
   "icon": "/images/technologies/cplusplus.svg",
-  "hello": "std::cout << \"Hola C++\";",
+  "hello": "std::cout << \"Hello C++\";",
   "featured": true,
   "know": true,
   "order": 8
