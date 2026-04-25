@@ -175,3 +175,7 @@ body {
 .clic:active {
   transform: scale(0.95);
 }
+
+.clic.light:hover {
+  background-color: rgba(255, 255, 255, 0.308);
+}

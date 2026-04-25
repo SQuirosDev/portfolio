@@ -43,16 +43,16 @@ const featuredProjects = projects
 <Layout>
 
   <!-- PRESENTACION -->
-  <section class="relative w-full min-h-screen bg-black flex items-center justify-center px-6 overflow-hidden">
+  <section class="relative w-full min-h-screen bg-black flex items-center justify-center px-6 overflow-hidden ">
 
     <!-- CANVAS BACKGROUND -->
     <canvas id="starCanvas" class="absolute inset-0 w-full h-full"></canvas>
 
     <!-- CARTA PRESENTACION -->
-    <div class="relative z-10 w-full max-w-6xl rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_0_40px_rgba(255,255,255,0.08)] flex flex-col md:flex-row overflow-hidden">
+    <div class="relative z-10 w-full max-w-6xl rounded-3xl p-10 gap-3 bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_0_40px_rgba(255,255,255,0.08)] flex flex-col md:flex-row overflow-hidden">
 
       <!-- IMAGEN -->
-      <div class="w-full md:w-1/2 flex items-center justify-center p-10">
+      <div class="w-full md:w-1/2 flex items-center justify-center md:p-10">
         <img
           class="neon-border bg-[#101010] w-70 h-70 object-contain rounded-full"
           src={user.image}
@@ -61,13 +61,13 @@ const featuredProjects = projects
       </div>
 
       <!-- INFORMACION -->
-      <div class="w-full md:w-1/2 flex flex-col justify-center p-10">
+      <div class="w-full md:w-1/2 flex flex-col justify-center gap-3 md:p-10">
         <p class="text-sm text-gray-400">Hola, soy</p>
         <h1 class="neon-text text-4xl md:text-5xl font-bold">{user.name}</h1>
-        <p class="mt-2 text-gray-300 text-center leading-relaxed">
+        <p class="text-gray-300 text-center leading-relaxed">
           {user.role}
         </p>
-        <div class="flex justify-center gap-4 mt-6">
+        <div class="flex justify-center gap-4">
           {orderedNetworks.map((net) => (
             <a 
               href={net.data.url}
@@ -116,7 +116,7 @@ const featuredProjects = projects
             href={net.data.url} 
             target="_blank"
             rel="noopener noreferrer"
-            class="neon-border hover clic w-50 rounded-2xl flex items-center justify-center px-5 py-3 gap-2.5 md:w-auto"
+            class="neon-border hover clic w-40 rounded-2xl flex items-center justify-center px-5 py-3 gap-2.5 md:w-auto"
           >
             <SocialIcon 
                 id={net.data.id} 
@@ -129,18 +129,18 @@ const featuredProjects = projects
       </div>
 
       <!-- BOTONES -->
-      <div class="flex flex-col sm:flex-row justify-center gap-4 mt-6">
+      <div class="w-full flex flex-row justify-center mt-6 gap-4">
         <a 
           href={orderedNetworks[0].data.url} 
           target="_blank" 
-          class="neon-link sm:w-auto text-center"
+          class="w-auto neon-link sm:w-auto text-center"
         >
           Más Información
         </a>
 
         <a 
           href="/certificates" 
-          class="neon-link w-full sm:w-auto text-center"
+          class="w-auto neon-link sm:w-auto text-center"
         >
           Certificados
         </a>
@@ -220,7 +220,7 @@ const featuredProjects = projects
             class="flex w-full transition-transform duration-300 ease-in-out"
           >
             {featuredProjects.map((p) => (
-              <div class="min-w-full shrink-0 px-4 py-6">
+              <div class="w-fit md:min-w-full shrink-0 px-4 py-6">
                 <ProjectCard
                   project={p.data}
                   technologies={technologies.map((t) => t.data)}
@@ -232,8 +232,8 @@ const featuredProjects = projects
         </div>
 
         <!-- botones -->
-        <button id="prevBtn" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 px-3 py-2 rounded-full text-white">←</button>
-        <button id="nextBtn" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 px-3 py-2 rounded-full text-white">→</button>
+        <button id="prevBtn" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 px-3 py-2 rounded-full text-white clic light">←</button>
+        <button id="nextBtn" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 px-3 py-2 rounded-full text-white clic light">→</button>
 
       </div>
 
