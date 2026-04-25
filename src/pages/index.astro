@@ -43,13 +43,13 @@ const featuredProjects = projects
 <Layout>
 
   <!-- PRESENTACION -->
-  <section class="relative w-full min-h-screen bg-black flex items-center justify-center px-6 overflow-hidden ">
+  <section class="relative w-full min-h-screen bg-black flex items-center justify-center px-6 overflow-hidden mt-16">
 
     <!-- CANVAS BACKGROUND -->
     <canvas id="starCanvas" class="absolute inset-0 w-full h-full"></canvas>
 
     <!-- CARTA PRESENTACION -->
-    <div class="relative z-10 w-full max-w-6xl rounded-3xl p-10 gap-3 bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_0_40px_rgba(255,255,255,0.08)] flex flex-col md:flex-row overflow-hidden">
+    <div class="relative z-10 w-full max-w-6xl rounded-3xl p-5 gap-4 bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_0_40px_rgba(255,255,255,0.08)] flex flex-col md:flex-row overflow-hidden md:p-10">
 
       <!-- IMAGEN -->
       <div class="w-full md:w-1/2 flex items-center justify-center md:p-10">
@@ -61,9 +61,9 @@ const featuredProjects = projects
       </div>
 
       <!-- INFORMACION -->
-      <div class="w-full md:w-1/2 flex flex-col justify-center gap-3 md:p-10">
-        <p class="text-sm text-gray-400">Hola, soy</p>
-        <h1 class="neon-text text-4xl md:text-5xl font-bold">{user.name}</h1>
+      <div class="w-full md:w-1/2 flex flex-col justify-center gap-2 text-center md:p-10 md:text-left">
+        <p class="w-full text-sm text-gray-400">Hola, soy</p>
+        <h1 class="neon-text w-full text-4xl md:text-5xl font-bold">{user.name}</h1>
         <p class="text-gray-300 text-center leading-relaxed">
           {user.role}
         </p>

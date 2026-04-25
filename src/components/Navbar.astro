@@ -1,4 +1,5 @@
 ---
+
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 const navItems = [
@@ -7,6 +8,7 @@ const navItems = [
   { href: "/technologies", label: "Tecnologias" },
   { href: "/projects", label: "Proyectos" },
 ];
+
 ---
 
 <nav
@@ -58,35 +60,23 @@ const navItems = [
 </div>
 
 <script is:inline>
-  document.addEventListener("astro:page-load", () => {
-    const navbar = document.getElementById("navbar");
-    const menuBtn = document.getElementById("menu-btn");
-    const mobileMenu = document.getElementById("mobile-menu");
+  document.addEventListener("scroll", () => {
+    const currentScroll = window.pageYOffset;
 
-    let lastScroll = 0;
-
-    // Scroll behavior
-    window.addEventListener("scroll", () => {
-      const currentScroll = window.pageYOffset;
-
-      if (currentScroll > lastScroll) {
-        navbar.style.transform = "translateY(-100%)";
-      } else {
-        navbar.style.transform = "translateY(0)";
-      }
-
+    if (currentScroll <= 50) {
+      navbar.style.transform = "translateY(0)";
       lastScroll = currentScroll;
-    });
+      return;
+    }
 
-    // Toggle mobile menu
-    let isOpen = false;
+    if (currentScroll > lastScroll) {
+      navbar.style.transform = "translateY(-100%)";
+    } 
+    else {
+      navbar.style.transform = "translateY(0)";
+    }
 
-    menuBtn?.addEventListener("click", () => {
-      isOpen = !isOpen;
-
-      mobileMenu.classList.toggle("-translate-y-full");
-      mobileMenu.classList.toggle("translate-y-0");
-    });
+    lastScroll = currentScroll;
   });
 </script>
 
