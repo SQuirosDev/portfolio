@@ -30,16 +30,16 @@ const portfolioPages = [
       <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-200">Portafolio</p>
       <div>
         <h2 class="neon-text text-2xl font-bold">{user.name}</h2>
-        <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">{user.role}</p>
+        <p class="mt-2 text-sm text-gray-300">{user.role}</p>
       </div>
     </section>
 
     <section class="space-y-4">
       <h3 class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-200">Contacto</h3>
-      <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-700 dark:text-gray-300">
+      <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-300">
         <li>
           <a href={`mailto:${user.email}`}>
-            <span class="block text-xs uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">Correo</span>
+            <span class="block text-xs uppercase tracking-[0.2em] text-gray-400">Correo</span>
             <p class="neon-link">{user.email}</p>
           </a>
         </li>
@@ -80,7 +80,7 @@ const portfolioPages = [
 
   </div>
 
-  <div class="mt-8 border-t border-white/10 pt-4 text-center text-xs tracking-[0.2em] text-gray-500 dark:text-gray-400">
+  <div class="mt-8 border-t border-white/10 pt-4 text-center text-xs tracking-[0.2em] text-gray-400">
     © 2026 Sebastian Quiros. Todos los derechos reservados.
   </div>
 
