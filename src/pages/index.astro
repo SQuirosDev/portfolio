@@ -199,25 +199,39 @@ const featuredProjects = projects
       <h1 class="neon-text text-4xl md:text-5xl font-bold">Proyectos</h1>
 
       <!-- CARTAS -->
+      
       <!-- DESKTOP GRID -->
       <div class="hidden md:grid grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
         {featuredProjects.map(p => <ProjectCard project={p.data} technologies={technologies.map(t => t.data)} />)}
       </div>
 
       <!-- MOBILE CAROUSEL -->
-      <div class="md:hidden relative mt-6">
-        <div class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4">
-          {featuredProjects.map(p => (
-            <div class="min-w-[80%] snap-center">
-              <ProjectCard project={p.data} />
-            </div>
-          ))}
+      <div class="md:hidden relative mt-6 w-full">
+        
+        <!-- viewport (recorta SOLO horizontal) -->
+        <div class="overflow-hidden w-full">
+          
+          <!-- track -->
+          <div
+            id="carousel"
+            class="flex w-full transition-transform duration-300 ease-in-out"
+          >
+            {featuredProjects.map((p) => (
+              <div class="min-w-full shrink-0 px-4 py-6">
+                <ProjectCard
+                  project={p.data}
+                  technologies={technologies.map((t) => t.data)}
+                />
+              </div>
+            ))}
+          </div>
+
         </div>
 
-        <!-- Indicador -->
-        <div class="flex justify-center mt-4 text-white/40 text-sm">
-          ← Desliza →
-        </div>
+        <!-- botones -->
+        <button id="prevBtn" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 px-3 py-2 rounded-full text-white">←</button>
+        <button id="nextBtn" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 bg-black/60 px-3 py-2 rounded-full text-white">→</button>
+
       </div>
 
       <!-- BOTONES -->
@@ -234,3 +248,28 @@ const featuredProjects = projects
   </section>
 
 </Layout>
+
+<script is:inline>
+  const track = document.getElementById("carousel");
+  const nextBtn = document.getElementById("nextBtn");
+  const prevBtn = document.getElementById("prevBtn");
+
+  if (track && nextBtn && prevBtn) {
+    const total = track.children.length;
+    let index = 0;
+
+    function update() {
+      track.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      index = (index + 1) % total;
+      update();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      index = (index - 1 + total) % total;
+      update();
+    });
+  }
+</script>

@@ -23,24 +23,8 @@ const proy = projects
 
             <!-- CARTAS -->
             <!-- DESKTOP GRID -->
-            <div class="hidden md:grid grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="flex flex-col md:grid grid-cols-2 lg:grid-cols-3 gap-6">
                 {proy.map(p => <ProjectCard project={p.data} technologies={technologies.map(t => t.data)} />)}
-            </div>
-
-            <!-- MOBILE CAROUSEL -->
-            <div class="md:hidden relative">
-                <div class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4">
-                    {proy.map(p => (
-                    <div class="min-w-[80%] snap-center">
-                        <ProjectCard project={p.data} />
-                    </div>
-                    ))}
-                </div>
-
-                <!-- Indicador -->
-                <div class="flex justify-center mt-4 text-white/40 text-sm">
-                    ← Desliza →
-                </div>
             </div>
 
         </div>
