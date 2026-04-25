@@ -1,0 +1,10 @@
+{
+  "id": "vercel",
+  "name": "Vercel",
+  "category": "DevOps",
+  "icon": "/images/technologies/vercel.svg",
+  "hello": "",
+  "featured": false,
+  "know": true,
+  "order": 3
+}

@@ -3,7 +3,7 @@
   "title": "Sistema de Gestion de Torneos",
   "description": "",
   "year": "2026",
-  "image": "",
+  "image": "/images/projects/sistema_gestion_torneos.png",
   "tech": [
     "sqlite",
     "c-plus-plus",

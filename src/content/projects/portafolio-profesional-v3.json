@@ -7,12 +7,18 @@
   "tech": [
     "astro",
     "tailwind",
-    "typescript"
+    "typescript",
+    "html",
+    "css",
+    "javascript",
+    "vscode",
+    "vercel"
   ],
   "mainTech": [
     "astro",
     "tailwind",
-    "typescript"
+    "typescript",
+    "vercel"
   ],
   "repo": "https://github.com/SQuirosDev/Professional-Portfolio-v3",
   "demo": "",
