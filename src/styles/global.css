@@ -168,10 +168,10 @@ body {
   display: none;
 }
 
-.footer.hover:hover {
+.clic:hover {
   transform: scale(1.05);
 }
 
-.footer.clic:active {
+.clic:active {
   transform: scale(0.95);
 }
