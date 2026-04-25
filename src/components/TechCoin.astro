@@ -11,14 +11,14 @@ const { name, icon, size = "md" } = Astro.props;
 ---
 
 <div 
-  class={`coin ${size === "md" ? "w-25 h-25 mr-6" : "w-11 h-11 mr-1"}`}
+  class={`coin ${size === "md" ? "w-25 h-25 mr-6" : "w-10 h-10 mr-1"}`}
 >
   <div class="coin-face neon-border hover">
 
     <img 
       src={icon} 
       alt={name} 
-      class={`${size === "md" ? "w-12 h-12 mb-1" : "w-6 h-6"}`}
+      class={`${size === "md" ? "w-12 h-12 mb-1" : "w-5 h-5"}`}
     />
 
     {size === "md" && (
